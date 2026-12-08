@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-08T09:40:21.040Z",
+  "generatedAt": "2026-12-08T23:01:17.510Z",
   "user": {
     "repos": 44,
     "publicRepos": 44,
-    "stars": 498,
+    "stars": 499,
     "forks": 33,
     "followers": 57,
     "following": 18
@@ -84,7 +84,7 @@
   "topRepos": [
     {
       "name": "Any-Tech-ARCHITECT",
-      "stars": 413,
+      "stars": 414,
       "forks": 23,
       "issues": 0,
       "language": "TypeScript",
@@ -140,6 +140,16 @@
     }
   ],
   "repos": {
+    "any-tech-architect": {
+      "name": "Any-Tech-ARCHITECT",
+      "stars": 414,
+      "forks": 23,
+      "issues": 0,
+      "language": "TypeScript",
+      "url": "https://github.com/VAIPROG/Any-Tech-ARCHITECT",
+      "description": "Any Tech ARCHITECT modern obfuscation generator for you.",
+      "release": "v4.5.2"
+    },
     "awg-containers-and-tools": {
       "name": "awg-containers-and-tools",
       "stars": 39,
@@ -149,16 +159,6 @@
       "url": "https://github.com/VAIPROG/awg-containers-and-tools",
       "description": "Unofficial self-hosted AmneziaWG 1.0/1.5/2.0/3.0 — container images plus a Rust CLI for parameter generation, SSH deployment and server management",
       "release": "v0.5.5"
-    },
-    "any-tech-architect": {
-      "name": "Any-Tech-ARCHITECT",
-      "stars": 413,
-      "forks": 23,
-      "issues": 0,
-      "language": "TypeScript",
-      "url": "https://github.com/VAIPROG/Any-Tech-ARCHITECT",
-      "description": "Any Tech ARCHITECT modern obfuscation generator for you.",
-      "release": "v4.5.2"
     },
     "kivotosdustry": {
       "name": "KivotosDustry",
