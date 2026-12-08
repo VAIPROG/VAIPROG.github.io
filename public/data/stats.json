@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-07T18:53:34.913Z",
+  "generatedAt": "2026-12-08T09:40:21.040Z",
   "user": {
     "repos": 44,
     "publicRepos": 44,
-    "stars": 497,
+    "stars": 498,
     "forks": 33,
     "followers": 57,
     "following": 18
@@ -94,7 +94,7 @@
     },
     {
       "name": "awg-containers-and-tools",
-      "stars": 38,
+      "stars": 39,
       "forks": 4,
       "issues": 0,
       "language": "Rust",
@@ -140,6 +140,16 @@
     }
   ],
   "repos": {
+    "awg-containers-and-tools": {
+      "name": "awg-containers-and-tools",
+      "stars": 39,
+      "forks": 4,
+      "issues": 0,
+      "language": "Rust",
+      "url": "https://github.com/VAIPROG/awg-containers-and-tools",
+      "description": "Unofficial self-hosted AmneziaWG 1.0/1.5/2.0/3.0 — container images plus a Rust CLI for parameter generation, SSH deployment and server management",
+      "release": "v0.5.5"
+    },
     "any-tech-architect": {
       "name": "Any-Tech-ARCHITECT",
       "stars": 413,
@@ -232,16 +242,6 @@
       "url": "https://github.com/VAIPROG/HatsuneMikuEditorTheme",
       "description": "Hatsune Miku themes for VS Code, Zed, JetBrains, Neovim, Sublime, Notepad++",
       "release": "latest"
-    },
-    "awg-containers-and-tools": {
-      "name": "awg-containers-and-tools",
-      "stars": 38,
-      "forks": 4,
-      "issues": 0,
-      "language": "Rust",
-      "url": "https://github.com/VAIPROG/awg-containers-and-tools",
-      "description": "Unofficial self-hosted AmneziaWG 1.0/1.5/2.0/3.0 — container images plus a Rust CLI for parameter generation, SSH deployment and server management",
-      "release": "v0.5.5"
     },
     "notanothervtuberwiki": {
       "name": "NotAnOtherVTUBERwiki",
