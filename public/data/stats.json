@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-11T13:29:32.967Z",
+  "generatedAt": "2026-12-12T09:08:04.889Z",
   "user": {
-    "repos": 44,
-    "publicRepos": 44,
+    "repos": 43,
+    "publicRepos": 43,
     "stars": 500,
     "forks": 33,
     "followers": 57,
@@ -325,15 +325,6 @@
       "url": "https://github.com/VAIPROG/vai-framework",
       "description": "VAI-Framework — hybrid-registry PowerShell toolkit: modules, SEX runner, AgentHub, Docker, Git, DevBuild. Ship. Execute. eXcite.",
       "release": "v5.4.0"
-    },
-    "quoted-matrix": {
-      "name": "quoted-matrix",
-      "stars": 0,
-      "forks": 0,
-      "issues": 0,
-      "language": "TypeScript",
-      "url": "https://github.com/VAIPROG/quoted-matrix",
-      "description": "A Matrix bot for quoting messages into stickers"
     },
     "thewall": {
       "name": "TheWall",
