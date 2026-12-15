@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T12:14:37.948Z",
+  "generatedAt": "2026-12-15T13:40:19.123Z",
   "user": {
     "repos": 43,
     "publicRepos": 43,
@@ -8,34 +8,34 @@
     "followers": 57,
     "following": 18
   },
-  "linesOfCode": 564671,
+  "linesOfCode": 572442,
   "languages": [
     {
       "name": "Rust",
-      "bytes": 7426458,
-      "lines": 218425,
-      "percent": 38.5,
+      "bytes": 7542164,
+      "lines": 221828,
+      "percent": 38.6,
       "color": "#dea584"
     },
     {
       "name": "TypeScript",
       "bytes": 5500884,
       "lines": 166693,
-      "percent": 28.5,
+      "percent": 28.1,
       "color": "#3178c6"
     },
     {
       "name": "HTML",
       "bytes": 1670834,
       "lines": 39782,
-      "percent": 8.7,
+      "percent": 8.5,
       "color": "#e34c26"
     },
     {
       "name": "Python",
-      "bytes": 1135330,
-      "lines": 37844,
-      "percent": 5.9,
+      "bytes": 1257289,
+      "lines": 41910,
+      "percent": 6.4,
       "color": "#3572A5"
     },
     {
@@ -54,8 +54,8 @@
     },
     {
       "name": "Go",
-      "bytes": 550676,
-      "lines": 18356,
+      "bytes": 559725,
+      "lines": 18658,
       "percent": 2.9,
       "color": "#00ADD8"
     },
@@ -63,7 +63,7 @@
       "name": "JavaScript",
       "bytes": 419571,
       "lines": 12714,
-      "percent": 2.2,
+      "percent": 2.1,
       "color": "#f1e05a"
     },
     {
@@ -130,16 +130,25 @@
       "description": "API FOXFORD | Код написанный на Языке Python который позволяет взаимодействовать с платформой foxford.ru"
     },
     {
-      "name": "kumir3-core",
+      "name": "aiogram-3-guide",
       "stars": 4,
-      "forks": 2,
-      "issues": 5,
-      "language": "Rust",
-      "url": "https://github.com/VAIPROG/kumir3-core",
-      "description": "Just Kumir 3. Side-project. Made bcz I can and fun)"
+      "forks": 1,
+      "issues": 0,
+      "language": "Python",
+      "url": "https://github.com/VAIPROG/aiogram-3-guide",
+      "description": "Пишем Telegram-ботов с aiogram 3.x"
     }
   ],
   "repos": {
+    "aiogram-3-guide": {
+      "name": "aiogram-3-guide",
+      "stars": 4,
+      "forks": 1,
+      "issues": 0,
+      "language": "Python",
+      "url": "https://github.com/VAIPROG/aiogram-3-guide",
+      "description": "Пишем Telegram-ботов с aiogram 3.x"
+    },
     "any-tech-architect": {
       "name": "Any-Tech-ARCHITECT",
       "stars": 415,
@@ -307,15 +316,6 @@
       "url": "https://github.com/VAIPROG/kumir3-core",
       "description": "Just Kumir 3. Side-project. Made bcz I can and fun)"
     },
-    "aiogram-3-guide": {
-      "name": "aiogram-3-guide",
-      "stars": 4,
-      "forks": 1,
-      "issues": 0,
-      "language": "Python",
-      "url": "https://github.com/VAIPROG/aiogram-3-guide",
-      "description": "Пишем Telegram-ботов с aiogram 3.x"
-    },
     "vai-framework": {
       "name": "vai-framework",
       "stars": 0,
@@ -343,7 +343,7 @@
       "language": "Python",
       "url": "https://github.com/VAIPROG/vaidcord",
       "description": "Async Discord bot SDK for Python / GO / Rust, inspired by aiogram and more.",
-      "release": "rust-v0.2.0"
+      "release": "rust-v0.3.0"
     },
     "prodhugs": {
       "name": "PRODHugs",
