@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-15T13:40:19.123Z",
+  "generatedAt": "2026-12-16T08:20:58.726Z",
   "user": {
     "repos": 43,
     "publicRepos": 43,
-    "stars": 500,
+    "stars": 499,
     "forks": 33,
     "followers": 57,
     "following": 18
@@ -84,7 +84,7 @@
   "topRepos": [
     {
       "name": "Any-Tech-ARCHITECT",
-      "stars": 415,
+      "stars": 414,
       "forks": 23,
       "issues": 0,
       "language": "TypeScript",
@@ -140,6 +140,16 @@
     }
   ],
   "repos": {
+    "any-tech-architect": {
+      "name": "Any-Tech-ARCHITECT",
+      "stars": 414,
+      "forks": 23,
+      "issues": 0,
+      "language": "TypeScript",
+      "url": "https://github.com/VAIPROG/Any-Tech-ARCHITECT",
+      "description": "Any Tech ARCHITECT modern obfuscation generator for you.",
+      "release": "v4.5.2"
+    },
     "aiogram-3-guide": {
       "name": "aiogram-3-guide",
       "stars": 4,
@@ -148,16 +158,6 @@
       "language": "Python",
       "url": "https://github.com/VAIPROG/aiogram-3-guide",
       "description": "Пишем Telegram-ботов с aiogram 3.x"
-    },
-    "any-tech-architect": {
-      "name": "Any-Tech-ARCHITECT",
-      "stars": 415,
-      "forks": 23,
-      "issues": 0,
-      "language": "TypeScript",
-      "url": "https://github.com/VAIPROG/Any-Tech-ARCHITECT",
-      "description": "Any Tech ARCHITECT modern obfuscation generator for you.",
-      "release": "v4.5.2"
     },
     "awg-containers-and-tools": {
       "name": "awg-containers-and-tools",
