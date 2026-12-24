@@ -4,7 +4,7 @@
       <!-- Spotlight -->
       <Transition name="mac-fade">
         <div v-if="spotOpen" class="mac-spot-scrim" @click.self="spotOpen = false">
-          <div class="mac-spot">
+          <div v-glass="'spot'" class="mac-spot">
             <div class="mac-spot-bar">
               <span class="mac-spot-ico"><Search /></span>
               <input
@@ -45,7 +45,7 @@
       <!-- About This Mac -->
       <Transition name="mac-fade">
         <div v-if="aboutOpen" class="mac-about-scrim" @click.self="aboutOpen = false">
-          <div class="mac-about">
+          <div v-glass="'about'" class="mac-about">
             <div class="mac-about-glyph">✦</div>
             <h3>VAI OS</h3>
             <p class="mac-about-ver">macOS 26 “Tahoe” · Liquid Glass</p>
@@ -72,21 +72,8 @@
         </div>
       </Transition>
 
-      <!-- A static two-channel map bends only the Dock rim. -->
-      <svg width="0" height="0" aria-hidden="true" style="position: absolute">
-        <filter id="dock-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-          <feImage :href="rimMap" preserveAspectRatio="none" result="rim" />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="rim"
-            scale="14"
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-      </svg>
       <!-- Dock -->
-      <div class="mac-dock">
+      <div v-glass="'dock'" class="mac-dock">
         <button
           v-for="d in dock"
           :key="d.name"
@@ -106,15 +93,7 @@
 
 <script setup lang="ts">
 import { Search, FolderOpen, Users, Globe, BookOpen, Mail, Info, Code2 } from 'lucide-vue-next';
-const rimMap =
-  'data:image/svg+xml,' +
-  encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 70" preserveAspectRatio="none">
-  <defs>
-    <linearGradient id="x"><stop stop-color="#ff8000"/><stop offset=".04" stop-color="#808000"/><stop offset=".96" stop-color="#808000"/><stop offset="1" stop-color="#008000"/></linearGradient>
-    <linearGradient id="y" x2="0" y2="1"><stop stop-color="#80ff00"/><stop offset=".22" stop-color="#80ff00" stop-opacity="0"/><stop offset=".78" stop-color="#800000" stop-opacity="0"/><stop offset="1" stop-color="#800000"/></linearGradient>
-  </defs>
-  <rect width="440" height="70" fill="url(#x)"/><rect width="440" height="70" fill="url(#y)"/>
-</svg>`);
+import { vGlass } from './glass';
 const icons: Record<string, typeof Search> = {
   Spotlight: Search,
   Projects: FolderOpen,
@@ -519,7 +498,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
 .mac-about {
   border-radius: 28px;
   border: 1px solid #ffffff59;
-  background: linear-gradient(145deg, #ffffff3d, transparent 38%, #b2d3ff24 80%, #fff3), #11275a77;
+  background: linear-gradient(145deg, #ffffff3d, transparent 38%, #b2d3ff24 80%, #fff3), #16378733;
   box-shadow:
     inset 0 1px 1px #fffd,
     inset 1px 0 2px #fff5,
@@ -529,7 +508,7 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
 }
 .mac-spot,
 .mac-about {
-  background-color: #101e42bf;
+  background-color: #09152f91;
 }
 .mac-dock-tile,
 .mac-spot-tile {
@@ -569,13 +548,6 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
   .mac-dock .mac-dock-item:hover + .mac-dock-item {
     transform: none;
     transition: none;
-  }
-}
-@supports (backdrop-filter: url('#dock-lens')) {
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-    .mac-dock {
-      backdrop-filter: url('#dock-lens') blur(5px) saturate(175%);
-    }
   }
 }
 </style>
