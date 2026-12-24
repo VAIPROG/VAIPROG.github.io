@@ -32,7 +32,7 @@
           </div>
 
           <a
-            href="https://github.com/VAIPROG/vai-rice.space/blob/main/LICENSE"
+            href="https://github.com/VAIPROG/VAIPROG.github.io/blob/main/LICENSE"
             target="_blank"
             rel="noopener"
             class="lic-full"

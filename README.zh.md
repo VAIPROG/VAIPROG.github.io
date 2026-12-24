@@ -8,8 +8,8 @@
 [English](README.md) · [Русский](README.ru.md) · **中文**
 
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fvai-rice.space&label=vai-rice.space)](https://vai-rice.space)
-[![Stars](https://img.shields.io/github/stars/VAIPROG/vai-rice.space?style=flat&logo=github)](https://github.com/VAIPROG/vai-rice.space/stargazers)
-[![Last commit](https://img.shields.io/github/last-commit/VAIPROG/vai-rice.space)](https://github.com/VAIPROG/vai-rice.space/commits)
+[![Stars](https://img.shields.io/github/stars/VAIPROG/VAIPROG.github.io?style=flat&logo=github)](https://github.com/VAIPROG/VAIPROG.github.io/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/VAIPROG/VAIPROG.github.io)](https://github.com/VAIPROG/VAIPROG.github.io/commits/main/)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vuedotjs&logoColor=white)](https://vuejs.org)
 [![Rust](https://img.shields.io/badge/Rust-WASM-dea584?logo=rust&logoColor=white)](https://www.rust-lang.org)
@@ -24,7 +24,7 @@
 
 ## ✨ 亮点
 
-- **8 个主题**，各有字体、动效与彩蛋：Modern（瑞士编辑风）、Snackers、Windows 11、macOS 26、**Windows 95**、**Mac Classic**、Classic（2016–18）、Terminal —— 在合适处提供明暗切换。
+- **8 个主题**，各有字体、动效与彩蛋：Modern（瑞士编辑风）、Snackers、Windows 11、macOS 27、**Windows 95**、**Mac Classic**、Classic（2016–18）、Terminal —— 在合适处提供明暗切换。
 - **三语**内容（ru / en / zh），通过轻量 i18n 层实现，按板块拆分为文件，便于编辑。
 - **主题感知的博客**，带搜索、标签、阅读进度与逐篇本地化。
 - 数据驱动的 **Projects / Labs / Friends / Inspirations / Communities / Achievements** 板块 —— 新增一条 = 复制一个对象。
@@ -88,8 +88,8 @@ cd projects/horizon && trunk build --release
 ## 🤝 贡献
 
 知道某个社区或某个人应该出现在这里？填写三语 issue 表单：
-[推荐社区](https://github.com/VAIPROG/vai-rice.space/issues/new?template=suggest-community.yml) ·
-[添加朋友](https://github.com/VAIPROG/vai-rice.space/issues/new?template=suggest-friend.yml)。
+[推荐社区](https://github.com/VAIPROG/VAIPROG.github.io/issues/new?template=suggest-community.yml) ·
+[添加朋友](https://github.com/VAIPROG/VAIPROG.github.io/issues/new?template=suggest-friend.yml)。
 
 ## 📜 许可证
 

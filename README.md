@@ -8,8 +8,8 @@ Developer · bot-maker · open-source activist. Systems code, Rust, and interfac
 **English** · [Русский](README.ru.md) · [中文](README.zh.md)
 
 [![Website](https://img.shields.io/website?url=https%3A%2F%2Fvai-rice.space&label=vai-rice.space&up_message=online)](https://vai-rice.space)
-[![Stars](https://img.shields.io/github/stars/VAIPROG/vai-rice.space?style=flat&logo=github)](https://github.com/VAIPROG/vai-rice.space/stargazers)
-[![Last commit](https://img.shields.io/github/last-commit/VAIPROG/vai-rice.space)](https://github.com/VAIPROG/vai-rice.space/commits)
+[![Stars](https://img.shields.io/github/stars/VAIPROG/VAIPROG.github.io?style=flat&logo=github)](https://github.com/VAIPROG/VAIPROG.github.io/stargazers)
+[![Last commit](https://img.shields.io/github/last-commit/VAIPROG/VAIPROG.github.io)](https://github.com/VAIPROG/VAIPROG.github.io/commits/main/)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![Vue](https://img.shields.io/badge/Vue-3.5-42b883?logo=vuedotjs&logoColor=white)](https://vuejs.org)
 [![Rust](https://img.shields.io/badge/Rust-WASM-dea584?logo=rust&logoColor=white)](https://www.rust-lang.org)
@@ -27,7 +27,7 @@ A trilingual (🇬🇧 / 🇷🇺 / 🇨🇳) single-page portfolio with **8 ful
 
 ## ✨ Highlights
 
-- **8 themes**, each with its own type, motion and easter eggs: Modern (Swiss editorial), Snackers, Windows 11, macOS 26, **Windows 95** (with a BSOD egg), **Mac Classic**, Classic (2016–18), Terminal — light/dark where it fits.
+- **8 themes**, each with its own type, motion and easter eggs: Modern (Swiss editorial), Snackers, Windows 11, macOS 27, **Windows 95** (with a BSOD egg), **Mac Classic**, Classic (2016–18), Terminal — light/dark where it fits.
 - **Astro islands architecture** — the page ships as static HTML; a single `client:only="vue"` mounts the interactive app. State lives in three tiny Pinia stores (theme · mode · locale).
 - **Trilingual** content (ru / en / zh) via a hand-rolled i18n layer, split into per-section files, with a build-time key-parity check.
 - A **theme-aware blog** with search, tags, reading time and true per-post localization (`translationKey` keeps you on the same article when you switch language).
@@ -109,8 +109,8 @@ gh api repos/actions/checkout/releases/latest -q .tag_name   # latest upstream t
 ## 🤝 Contributing
 
 Know a community or a person that belongs here? Use the trilingual issue forms:
-[suggest a community](https://github.com/VAIPROG/vai-rice.space/issues/new?template=suggest-community.yml) ·
-[add a friend](https://github.com/VAIPROG/vai-rice.space/issues/new?template=suggest-friend.yml).
+[suggest a community](https://github.com/VAIPROG/VAIPROG.github.io/issues/new?template=suggest-community.yml) ·
+[add a friend](https://github.com/VAIPROG/VAIPROG.github.io/issues/new?template=suggest-friend.yml).
 
 ## 📜 License
 

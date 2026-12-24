@@ -44,7 +44,7 @@
       <div class="add-friend-hint">
         <p>{{ t('friends.addHint') }}</p>
         <GlassButton as="a"
-          href="https://github.com/VAIPROG/vai-rice.space/issues/new?template=suggest-friend.yml"
+          href="https://github.com/VAIPROG/VAIPROG.github.io/issues/new?template=suggest-friend.yml"
           target="_blank"
           rel="noopener"
           class="add-link"
