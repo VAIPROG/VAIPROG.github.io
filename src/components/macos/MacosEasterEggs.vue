@@ -48,7 +48,7 @@
           <div v-glass="'about'" class="mac-about">
             <div class="mac-about-glyph">✦</div>
             <h3>VAI OS</h3>
-            <p class="mac-about-ver">macOS 26 “Tahoe” · Liquid Glass</p>
+            <p class="mac-about-ver">macOS 27 · Liquid Glass</p>
             <dl class="mac-about-specs">
               <div>
                 <dt>Chip</dt>
@@ -80,10 +80,16 @@
           class="mac-dock-item"
           :aria-label="d.name"
           :data-label="d.name"
+          :class="{
+            running:
+              d.url === active ||
+              (d.name === 'Spotlight' && spotOpen) ||
+              (d.name === 'About This Mac' && aboutOpen),
+          }"
           @click="d.action ? d.action() : go(d.url)"
         >
           <span class="mac-dock-tile" :style="{ background: d.color }"
-            ><component :is="icons[d.name]" :size="30"
+            ><component :is="icons[d.name]" :size="23"
           /></span>
         </button>
       </div>
@@ -194,7 +200,9 @@ const dock = [
   },
 ];
 
+const active = ref('');
 function go(url?: string) {
+  active.value = url || '';
   if (!url) return;
   if (url.startsWith('#')) document.querySelector(url)?.scrollIntoView({ behavior: 'smooth' });
   else window.open(url, '_blank', 'noopener');
@@ -230,7 +238,14 @@ function onKey(e: KeyboardEvent) {
   }
 }
 
-onMounted(() => window.addEventListener('keydown', onKey));
+function toggleSpotlight() {
+  spotOpen.value = !spotOpen.value;
+}
+onMounted(() => {
+  window.addEventListener('keydown', onKey);
+  window.addEventListener('mac-search', toggleSpotlight);
+});
+onUnmounted(() => window.removeEventListener('mac-search', toggleSpotlight));
 onUnmounted(() => window.removeEventListener('keydown', onKey));
 </script>
 
@@ -243,13 +258,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
 .mac-dock {
   position: fixed;
   left: 50%;
-  bottom: 14px;
+  bottom: 6px;
   transform: translateX(-50%);
   z-index: 1200;
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: 9px;
+  padding: 7px 8px 0;
+  height: 55px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 22px;
@@ -282,12 +298,12 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
     0 6px 14px rgba(0, 0, 0, 0.3);
 }
 /* magnification (both neighbours lift too) */
-.mac-dock-item:hover {
-  transform: scale(1.5) translateY(-14px);
+.mac-dock-item:hover .mac-dock-tile {
+  transform: translateY(-11px) scale(1.4);
 }
-.mac-dock-item:hover + .mac-dock-item,
-.mac-dock-item:has(+ .mac-dock-item:hover) {
-  transform: scale(1.25) translateY(-7px);
+.mac-dock-item:hover + .mac-dock-item .mac-dock-tile,
+.mac-dock-item:has(+ .mac-dock-item:hover) .mac-dock-tile {
+  transform: translateY(-5px) scale(1.12);
 }
 .mac-dock-item::after {
   content: attr(data-label);
@@ -522,8 +538,8 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
   position: relative;
   overflow: hidden;
   border-radius: 28%;
-  width: min(11vw, 52px);
-  height: min(11vw, 52px);
+  width: min(11vw, 36px);
+  height: min(11vw, 36px);
 }
 .mac-dock-tile::before {
   content: '';
@@ -548,6 +564,97 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
   .mac-dock .mac-dock-item:hover + .mac-dock-item {
     transform: none;
     transition: none;
+  }
+}
+
+.mac-dock {
+  border-radius: 15px;
+}
+.mac-dock-item {
+  height: 47px;
+  display: flex;
+  align-items: flex-start;
+}
+.mac-dock-item.running::before {
+  content: '';
+  position: absolute;
+  top: 39px;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+}
+.mac-dock-item:last-child {
+  height: 39px;
+  margin-bottom: 8px;
+}
+@media (max-width: 640px) {
+  .mac-dock {
+    padding: 7px 6px 0;
+    gap: clamp(3px, 1.5vw, 8px);
+  }
+  .mac-dock-tile {
+    width: min(10vw, 36px);
+    height: min(10vw, 36px);
+  }
+}
+
+.mac-dock-tile {
+  transition: transform 0.24s cubic-bezier(0.2, 1.45, 0.35, 1);
+}
+.mac-dock-item:hover .mac-dock-tile {
+  z-index: 1;
+}
+.mac-dock-item:active .mac-dock-tile {
+  transform: translateY(-3px) scale(1.08);
+}
+.mac-dock,
+.mac-spot,
+.mac-about {
+  transition: scale 0.36s cubic-bezier(0.2, 1.65, 0.32, 1);
+}
+.mac-spot,
+.mac-about {
+  position: relative;
+}
+:is(.mac-dock, .mac-spot, .mac-about)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(115px 85px at var(--lit-x) var(--lit-y), #ffffff54, transparent),
+    radial-gradient(130px 90px at calc(100% - var(--lit-x)) calc(100% - var(--lit-y)), #99caff2b, transparent);
+  opacity: 0;
+  transition: opacity 0.24s;
+}
+:is(.mac-dock, .mac-spot, .mac-about).lit::before {
+  opacity: 1;
+}
+.mac-dock.pressed {
+  scale: 1.035 0.94;
+  transition-duration: 0.1s;
+}
+.mac-spot.pressed,
+.mac-about.pressed {
+  scale: 0.992;
+  transition-duration: 0.1s;
+}
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .mac .mac-dock-item .mac-dock-tile {
+    transform: none !important;
+    transition: none;
+  }
+}
+@media (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce) {
+  .mac :is(.mac-dock, .mac-spot, .mac-about) {
+    scale: none;
+    transition: none;
+  }
+  .mac :is(.mac-dock, .mac-spot, .mac-about)::before {
+    display: none;
   }
 }
 </style>

@@ -13,6 +13,7 @@ const profile = Array.from({ length: 128 }, (_, i) => {
 const peak = Math.max(...profile);
 
 function maps(w: number, h: number, radius: number) {
+  const rimWidth = Math.min(radius, bezel);
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
@@ -32,8 +33,8 @@ function maps(w: number, h: number, radius: number) {
       if (!nx && !ny) continue;
       const length = Math.sqrt(nx * nx + ny * ny);
       const depth = Math.max(0, radius - length);
-      if (depth >= bezel) continue;
-      const shift = (profile[Math.floor((depth / bezel) * 128)] * 127) / peak;
+      if (depth >= rimWidth) continue;
+      const shift = (profile[Math.floor((depth / rimWidth) * 128)] * 127) / peak;
       offsets.data[k] -= (shift * nx) / length;
       offsets.data[k + 1] -= (shift * ny) / length;
       const light = Math.abs((nx * 0.5 - ny * 0.866) / length);
@@ -50,7 +51,7 @@ function maps(w: number, h: number, radius: number) {
 const cleanups = new WeakMap<HTMLElement, () => void>();
 export const vGlass: ObjectDirective<HTMLElement, string> = {
   mounted(el, { value }) {
-    if (!CSS.supports('backdrop-filter', 'url(#lens)') || !('ResizeObserver' in window)) return;
+    if (!('ResizeObserver' in window)) return;
     const enabled = matchMedia(
       '(min-width: 768px) and (prefers-reduced-motion: no-preference) and (not (prefers-reduced-transparency: reduce))',
     );
@@ -69,7 +70,7 @@ export const vGlass: ObjectDirective<HTMLElement, string> = {
     let timer = 0;
     function render() {
       el.style.removeProperty('backdrop-filter');
-      if (!enabled.matches) return;
+      if (!enabled.matches || !CSS.supports('backdrop-filter', 'url(#lens)')) return;
       const w = el.offsetWidth,
         h = el.offsetHeight;
       if (!w || !h || w * h > 450000) return;
@@ -82,6 +83,70 @@ export const vGlass: ObjectDirective<HTMLElement, string> = {
       });
       el.style.backdropFilter = `blur(${value === 'dock' ? 1 : 2}px) saturate(155%) url(#${id})`;
     }
+    // Only move the reflection and vary optical strength during interaction.
+    // Rebuilding the two bitmaps is reserved for actual size changes.
+    const lens = svg.querySelector('feDisplacementMap')!;
+    const events = new AbortController();
+    const options = { signal: events.signal, passive: true };
+    let frame = 0,
+      strength = 1,
+      goal = 1;
+    let x = 0,
+      y = 0,
+      dirty = false;
+    let lastFrame = 0;
+    function draw(now: number) {
+      frame = 0;
+      if (dirty) {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--lit-x', x - rect.left + 'px');
+        el.style.setProperty('--lit-y', y - rect.top + 'px');
+        dirty = false;
+      }
+      if (strength !== goal && enabled.matches) {
+        const elapsed = Math.min(48, now - lastFrame);
+        lastFrame = now;
+        strength += (goal - strength) * (1 - Math.exp(-elapsed / 60));
+        if (Math.abs(goal - strength) < 0.005) strength = goal;
+        lens.setAttribute('scale', String(2 * peak * strength));
+        if (strength !== goal) schedule();
+      }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(draw);
+    }
+    function track(e: PointerEvent) {
+      x = e.clientX;
+      y = e.clientY;
+      dirty = true;
+      el.classList.add('lit');
+      schedule();
+    }
+    function release() {
+      if (!el.classList.contains('pressed')) return;
+      el.classList.remove('pressed');
+      goal = 1;
+      schedule();
+    }
+    function leave() {
+      release();
+      el.classList.remove('lit');
+    }
+    el.addEventListener('pointermove', track, options);
+    el.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (e.button !== 0) return;
+        track(e);
+        goal = 1.38;
+        el.classList.add('pressed');
+      },
+      options,
+    );
+    el.addEventListener('pointerleave', leave, options);
+    el.addEventListener('pointercancel', leave, options);
+    window.addEventListener('pointerup', release, options);
+    window.addEventListener('blur', leave, options);
     const observer = new ResizeObserver(() => {
       clearTimeout(timer);
       timer = window.setTimeout(render, 90);
@@ -89,6 +154,8 @@ export const vGlass: ObjectDirective<HTMLElement, string> = {
     observer.observe(el);
     enabled.addEventListener('change', render);
     cleanups.set(el, () => {
+      events.abort();
+      cancelAnimationFrame(frame);
       observer.disconnect();
       enabled.removeEventListener('change', render);
       clearTimeout(timer);

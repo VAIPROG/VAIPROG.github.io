@@ -19,6 +19,7 @@
 
       <!-- Right -->
       <div class="nav-right">
+        <button v-if="store.theme==='macos26'" class="mac-search" aria-label="Spotlight" @click="openSpotlight"><Search :size="16"/></button>
         <!-- Lang -->
         <div class="lang">
           <button class="lang-btn" @click="langOpen = !langOpen">
@@ -42,6 +43,7 @@
 
         <ThemeSwitcher />
 
+        <time v-if="store.theme==='macos26'" class="mac-time">{{ macTime }}</time>
         <!-- Mobile toggle -->
         <button class="mob-toggle" @click="mobOpen = !mobOpen">
           <Menu v-if="!mobOpen" :size="20" />
@@ -63,9 +65,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, watch, onMounted, onUnmounted } from 'vue';
 import {
-  Menu, X, Home, Code2, Cpu, Wrench, Users, MessageCircle,
+  Search, Menu, X, Home, Code2, Cpu, Wrench, Users, MessageCircle,
   Globe, Sparkles, BookOpen, FlaskConical, Heart, Trophy
 } from 'lucide-vue-next';
 import { usePreferencesStore } from '@/stores/preferences';
@@ -76,6 +78,17 @@ import BrandMark from './BrandMark.vue';
 
 const store = usePreferencesStore();
 const { t, locale, availableLocales, setLocale } = useI18n();
+
+function openSpotlight() { window.dispatchEvent(new Event('mac-search')); }
+const macTime = ref('');
+watch([() => store.theme, locale], ([theme, lang], _, cleanup) => {
+  if (theme !== 'macos26' || typeof window === 'undefined') return;
+  const format = new Intl.DateTimeFormat(lang, {weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  function tick() { macTime.value = format.format(new Date()); }
+  tick();
+  const timer = window.setInterval(tick, 10000);
+  cleanup(() => clearInterval(timer));
+}, { immediate:true });
 
 const isScrolled = ref(false);
 const mobOpen = ref(false);
@@ -537,5 +550,22 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll));
 [data-theme="terminal"] .mob-link:hover {
   background: rgba(57,197,187,0.08);
   color: #39C5BB;
+}
+
+[data-theme="macos26"] .nav-inner {max-width:none;height:45px;gap:12px}
+[data-theme="macos26"] .nav-links {margin-right:auto;gap:0}
+[data-theme="macos26"] .nav-link {font-size:13px;color:white;padding:4px 8px}
+[data-theme="macos26"] .nav-link-icon {display:none}
+[data-theme="macos26"] .logo-text {font-size:14px;letter-spacing:0}
+[data-theme="macos26"] .logo-icon {width:21px;height:21px}
+[data-theme="macos26"] .nav-right {gap:8px}
+[data-theme="macos26"] :is(.lang-btn,.mob-toggle),[data-theme="macos26"] :deep(.ts-toggle),.mac-search {
+  width:28px;height:26px;padding:0;border:none;background:transparent;box-shadow:none;color:white;cursor:pointer
+}
+.mac-search {display:grid;place-items:center}
+.mac-time {font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1200px){
+  [data-theme="macos26"] .nav-links,.mac-time {display:none}
+  [data-theme="macos26"] :is(.mob-toggle,.mob-menu){display:flex}
 }
 </style>

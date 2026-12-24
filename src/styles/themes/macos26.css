@@ -1,5 +1,5 @@
 /* ============================================================
-   THEME · macOS 26 "Tahoe" — LIQUID GLASS, in space.
+   THEME · macOS 27 — LIQUID GLASS, in space.
    Translucent glass that refracts a cosmic nebula behind it,
    specular highlights, deep rounded surfaces, vibrancy.
    Dock + Spotlight live in components/macos/MacosEasterEggs.vue
@@ -51,12 +51,7 @@ html[data-theme="macos26"] body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background:
-    linear-gradient(100deg,#040c35aa,transparent 80%),
-    radial-gradient(ellipse 98% 82% at 105% 113%,#091437 34%,#2463bf 66%,#8caee8 67%,transparent 67.3%),
-    radial-gradient(ellipse 104% 89% at 9% -36%,#322167 44%,#6962bf 66%,#e3a8c9 77%,transparent 77.3%),
-    radial-gradient(ellipse 130% 89% at 7% -28%,#010739 75%,#3188df 89%,#75c2fb 90%,transparent 90.2%),
-    linear-gradient(163deg,#6026ae,#10278b 36%,#4785e8 51%,#061750 69%,#160c34);
+  background: linear-gradient(105deg,#0c0d24aa,transparent 70%), url('/night-silk.svg') center / cover;
 }
 html[data-theme="macos26"] ::selection { background: rgba(122, 162, 255, 0.5); color: #fff; }
 
