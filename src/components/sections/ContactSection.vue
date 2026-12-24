@@ -13,7 +13,7 @@
           {{ t('contact.projEmails') }}
         </h3>
         <div class="emails-grid">
-          <a v-for="e in projectEmails" :key="e.email" :href="`mailto:${e.email}`" class="email-card">
+          <GlassCard as="a" v-for="e in projectEmails" :key="e.email" :href="`mailto:${e.email}`" class="email-card">
             <div class="email-icon" :style="{ color: e.color }">
               <component :is="e.icon" :size="18" />
             </div>
@@ -21,7 +21,7 @@
               <span class="email-label">{{ e.label }}</span>
               <span class="email-addr">{{ e.email }}</span>
             </div>
-          </a>
+          </GlassCard>
         </div>
       </div>
 
@@ -32,7 +32,7 @@
           {{ t('contact.socials') }}
         </h3>
         <div class="social-grid">
-          <a v-for="s in socials" :key="s.name" :href="s.url" target="_blank" rel="noopener" :class="['social-card', s.class]">
+          <GlassCard as="a" v-for="s in socials" :key="s.name" :href="s.url" target="_blank" rel="noopener" :class="['social-card', s.class]">
             <div class="social-icon">
               <svg v-if="s.brand" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
                 <path :d="s.brand?.path" fill="currentColor" />
@@ -43,10 +43,10 @@
               <span class="social-name">{{ s.name }}</span>
               <span class="social-handle">{{ s.handle }}</span>
             </div>
-          </a>
+          </GlassCard>
 
           <!-- Email copy -->
-          <button class="social-card email" @click="copyEmail('vadim@vai-rice.space')">
+          <GlassCard as="button" class="social-card email" @click="copyEmail('vadim@vai-rice.space')">
             <div class="social-icon">
               <Mail :size="20" />
             </div>
@@ -54,7 +54,7 @@
               <span class="social-name">Email (Primary)</span>
               <span class="social-handle">{{ copiedEmail === 'vadim@vai-rice.space' ? t('contact.copied') : 'vadim@vai-rice.space' }}</span>
             </div>
-          </button>
+          </GlassCard>
         </div>
       </div>
 
@@ -96,7 +96,7 @@
           <h4><Bitcoin :size="14" /> {{ t('donate.crypto') }}</h4>
           <p>{{ t('donate.cryptoSubtitle') }}</p>
           <div class="crypto-grid">
-            <button
+            <GlassCard as="button"
               v-for="c in cryptos"
               :key="c.id"
               :class="['crypto-item', { copied: copiedCrypto === c.id }]"
@@ -104,7 +104,7 @@
             >
               <span class="crypto-name">{{ c.name }}</span>
               <span class="crypto-addr">{{ c.address }}</span>
-            </button>
+            </GlassCard>
           </div>
         </div>
       </div>
@@ -113,6 +113,7 @@
 </template>
 
 <script setup lang="ts">
+import { GlassCard } from '@/components/macos/liquid/components';
 import { ref } from 'vue';
 import {
   Github, Mail, Coffee, Heart, Wallet, Zap,

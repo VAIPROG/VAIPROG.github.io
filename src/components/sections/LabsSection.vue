@@ -7,7 +7,7 @@
       </header>
 
       <div class="labs-grid">
-        <a
+        <GlassCard as="a"
           v-for="lab in labs"
           :key="lab.name"
           :href="lab.url"
@@ -37,7 +37,7 @@
             </div>
             <span class="lab-open">{{ t('labs.open') }}</span>
           </div>
-        </a>
+        </GlassCard>
       </div>
 
       <p class="labs-note">{{ t('labs.note') }}</p>
@@ -46,6 +46,7 @@
 </template>
 
 <script setup lang="ts">
+import { GlassCard } from '@/components/macos/liquid/components';
 import { ArrowUpRight } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';
 import { labs } from '@/data/labs';

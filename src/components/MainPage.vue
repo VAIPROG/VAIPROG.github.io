@@ -1,5 +1,6 @@
 <template>
   <div class="main-page">
+    <div v-if="isMacGlass" class="mac-wallpaper" aria-hidden="true"></div>
     <Navigation />
     <HeroSection />
     <AboutSection />
@@ -24,6 +25,10 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
+import { usePreferencesStore } from '@/stores/preferences';
+const preferences = usePreferencesStore();
+const isMacGlass = computed(() => preferences.theme === 'macos26');
 import Navigation from './ui/Navigation.vue';
 import HeroSection from './sections/HeroSection.vue';
 import AboutSection from './sections/AboutSection.vue';

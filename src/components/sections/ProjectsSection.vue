@@ -25,7 +25,7 @@
 
       <!-- Project index -->
       <div class="proj-grid">
-        <article
+        <GlassCard
           v-for="(p, i) in projects"
           :key="p.name"
           class="proj-card"
@@ -34,16 +34,16 @@
         >
           <div class="proj-top">
             <span class="proj-index">{{ String(i + 1).padStart(2, '0') }}</span>
-            <span class="proj-status" :class="`st-${p.status}`">
+            <GlassBadge class="proj-status" :class="`st-${p.status}`" :text="t(`status.${p.status}`)" :color="p.status === 'live' ? '#087961' : '#7744b5'">
               {{ statusDot(p.status) }} {{ t(`status.${p.status}`) }}
-            </span>
+            </GlassBadge>
             <div class="proj-links">
-              <a v-if="p.url" :href="p.url" target="_blank" rel="noopener" class="proj-link" title="Open">
+              <GlassButton as="a" v-if="p.url" :href="p.url" target="_blank" rel="noopener" class="proj-link" title="Open">
                 <ExternalLink :size="15" />
-              </a>
-              <a v-if="p.github" :href="p.github" target="_blank" rel="noopener" class="proj-link" title="GitHub">
+              </GlassButton>
+              <GlassButton as="a" v-if="p.github" :href="p.github" target="_blank" rel="noopener" class="proj-link" title="GitHub">
                 <Github :size="15" />
-              </a>
+              </GlassButton>
             </div>
           </div>
 
@@ -55,7 +55,7 @@
               <span v-if="starsOf(p)"><Star :size="12" /> {{ fmt(starsOf(p)) }}</span>
               <span v-if="forksOf(p)"><GitFork :size="12" /> {{ fmt(forksOf(p)) }}</span>
               <span v-if="issuesOf(p)" title="Open issues + PRs"><CircleDot :size="12" /> {{ fmt(issuesOf(p)) }}</span>
-              <span v-if="releaseOf(p)" class="proj-rel" title="Latest release"><Tag :size="12" /> {{ releaseOf(p) }}</span>
+              <GlassBadge v-if="releaseOf(p)" class="proj-rel" title="Latest release" :text="releaseOf(p) || ''" color="#315cbb"><Tag :size="12" /> {{ releaseOf(p) }}</GlassBadge>
               <span v-if="p.language" class="proj-lang">
                 <i class="lang-dot" :style="{ background: p.accent || 'var(--primary)' }"></i>{{ p.language }}
               </span>
@@ -64,23 +64,25 @@
               <span v-for="s in p.stack" :key="s" class="stack-tag">{{ s }}</span>
             </div>
           </div>
-        </article>
+        </GlassCard>
       </div>
 
       <!-- Why -->
       <div class="proj-why">
         <h4>{{ t('projects.why') }}</h4>
         <p>{{ t('projects.why.desc') }}</p>
-        <a href="https://github.com/VAIPROG?tab=repositories" target="_blank" rel="noopener" class="gh-link">
+        <GlassButton as="a" href="https://github.com/VAIPROG?tab=repositories" target="_blank" rel="noopener" class="gh-link">
           <Github :size="16" />
           {{ t('projects.viewGithub') }}
-        </a>
+        </GlassButton>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import GlassBadge from '../macos/liquid/GlassBadge.vue';
+import { GlassButton, GlassCard } from '@/components/macos/liquid/components';
 import { computed } from 'vue';
 import { Github, Star, GitFork, ExternalLink, CircleDot, Tag, FolderGit2 } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';

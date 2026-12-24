@@ -43,7 +43,7 @@
       <!-- Easy add hint -->
       <div class="add-friend-hint">
         <p>{{ t('friends.addHint') }}</p>
-        <a
+        <GlassButton as="a"
           href="https://github.com/VAIPROG/vai-rice.space/issues/new?template=suggest-friend.yml"
           target="_blank"
           rel="noopener"
@@ -51,13 +51,14 @@
         >
           <Plus :size="14" />
           {{ t('friends.addMe') }}
-        </a>
+        </GlassButton>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { GlassButton, GlassCard } from '@/components/macos/liquid/components';
 import { ref, computed, defineComponent, h } from 'vue';
 import { Plus, Star, Cake, MapPin, Search } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';
@@ -138,12 +139,13 @@ const FriendCard = defineComponent({
       ].filter(Boolean);
 
       return h(
-        'div',
+        GlassCard,
         {
+          as: 'div',
           class: ['friend-card', { best: props.best, 'has-banner': !!f.banner }],
           style: { '--card-accent': accent },
         },
-        [
+        () => [
           f.banner
             ? h('div', { class: 'fr-banner', style: { backgroundImage: `url(${f.banner})` } })
             : null,

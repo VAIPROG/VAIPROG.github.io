@@ -29,8 +29,8 @@
         <p class="hero-born">{{ t('hero.born') }} <span class="age">{{ age }}</span>.</p>
 
         <div class="hero-acts">
-          <a href="#projects" class="hbtn hbtn-primary">{{ t('hero.projects') }}</a>
-          <a href="#contact" class="hbtn hbtn-ghost">{{ t('hero.contact') }}</a>
+          <GlassButton as="a" tint="#007aff" href="#projects" class="hbtn hbtn-primary">{{ t('hero.projects') }}</GlassButton>
+          <GlassButton as="a" href="#contact" class="hbtn hbtn-ghost">{{ t('hero.contact') }}</GlassButton>
         </div>
 
         <!-- GitHub stats -->
@@ -78,6 +78,7 @@
 </template>
 
 <script setup lang="ts">
+import { GlassButton } from '@/components/macos/liquid/components';
 import { ref, onMounted, onUnmounted, computed } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import { useStats } from '@/composables/useStats';

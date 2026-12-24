@@ -4,9 +4,9 @@
       <!-- editorial header row -->
       <div class="hiring-head">
         <span class="hiring-index">03 / OPEN&nbsp;TO&nbsp;WORK</span>
-        <span class="hiring-status">
+        <GlassBadge class="hiring-status" :text="t('hiring.badge')" color="#087961">
           <i class="status-dot"></i>{{ t('hiring.badge') }}
-        </span>
+        </GlassBadge>
       </div>
 
       <div class="hiring-grid">
@@ -23,10 +23,10 @@
           <p class="hiring-intern">{{ t('hiring.intern') }}</p>
 
           <div class="hiring-acts">
-            <a :href="`mailto:${t('hiring.email')}`" class="hbtn hbtn-primary">
+            <GlassButton as="a" tint="#007aff" :href="`mailto:${t('hiring.email')}`" class="hbtn hbtn-primary">
               <Mail :size="16" />
               {{ t('hiring.cta') }}
-            </a>
+            </GlassButton>
             <a :href="`mailto:${t('hiring.email')}`" class="hiring-email">
               {{ t('hiring.email') }}
             </a>
@@ -49,6 +49,8 @@
 </template>
 
 <script setup lang="ts">
+import GlassBadge from '../macos/liquid/GlassBadge.vue';
+import { GlassButton } from '@/components/macos/liquid/components';
 import { Code2, Bot, Globe, Server, Palette, Mail, Wrench, Tag } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';
 

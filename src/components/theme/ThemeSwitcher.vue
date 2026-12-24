@@ -1,5 +1,8 @@
 <template>
-  <div class="ts" :class="{ open: isOpen }">
+  <GlassMenu v-if="store.theme==='macos26'" :label="t('welcome.themeTitle')" :current="store.theme"
+    :items="themes.map(theme=>({value:theme.id,name:name(theme),color:theme.color}))"
+    @select="chooseTheme"><Palette :size="16"/></GlassMenu>
+  <div v-else class="ts" :class="{ open: isOpen }">
     <button class="ts-toggle" @click="isOpen = !isOpen" :title="t('welcome.themeTitle')">
       <Palette :size="18" />
     </button>
@@ -28,6 +31,8 @@
 </template>
 
 <script setup lang="ts">
+import GlassMenu from '../macos/liquid/GlassMenu.vue';
+function chooseTheme(value:string){pick(value as ThemeMode)}
 import { ref } from 'vue';
 import { Palette, Check } from 'lucide-vue-next';
 import { usePreferencesStore } from '@/stores/preferences';

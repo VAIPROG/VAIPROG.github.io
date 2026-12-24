@@ -20,7 +20,7 @@
       </div>
 
       <div v-if="filtered.length" class="communities-grid">
-        <article
+        <GlassCard
           v-for="c in filtered"
           :key="nameOf(c)"
           class="community-card"
@@ -69,7 +69,7 @@
               :accent="c.accent"
             />
           </div>
-        </article>
+        </GlassCard>
       </div>
 
       <p v-else class="c-empty">{{ t('communities.noResults') }}</p>
@@ -77,7 +77,7 @@
       <!-- Suggest a community -->
       <div class="suggest-hint">
         <p>{{ t('communities.suggestHint') }}</p>
-        <a
+        <GlassButton as="a"
           href="https://github.com/VAIPROG/vai-rice.space/issues/new?template=suggest-community.yml"
           target="_blank"
           rel="noopener"
@@ -85,13 +85,14 @@
         >
           <MessageSquarePlus :size="14" />
           {{ t('communities.suggestCta') }}
-        </a>
+        </GlassButton>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { GlassButton, GlassCard } from '@/components/macos/liquid/components';
 import { ref, computed } from 'vue';
 import { MessageSquarePlus, Search, Users } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';

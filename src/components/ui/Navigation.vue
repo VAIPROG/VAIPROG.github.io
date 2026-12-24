@@ -10,7 +10,8 @@
       </a>
 
       <!-- Desktop links -->
-      <div class="nav-links">
+      <GlassTabs v-if="store.theme==='macos26'" :links="tabLinks"/>
+      <div v-else class="nav-links">
         <a v-for="l in links" :key="l.href" :href="l.href" class="nav-link">
           <component :is="l.icon" :size="14" class="nav-link-icon" />
           {{ t(l.key) }}
@@ -21,7 +22,10 @@
       <div class="nav-right">
         <button v-if="store.theme==='macos26'" class="mac-search" aria-label="Spotlight" @click="openSpotlight"><Search :size="16"/></button>
         <!-- Lang -->
-        <div class="lang">
+        <GlassMenu v-if="store.theme==='macos26'" :label="locale==='ru'?'Язык':locale==='zh'?'语言':'Language'"
+          :current="locale" :items="availableLocales.map(l=>({value:l.code,name:l.name}))"
+          @select="chooseLocale">{{ locale.toUpperCase() }}</GlassMenu>
+        <div v-else class="lang">
           <button class="lang-btn" @click="langOpen = !langOpen">
             {{ locale.toUpperCase() }}
           </button>
@@ -65,13 +69,17 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted, onUnmounted } from 'vue';
+import { computed, ref, watch, onMounted, onUnmounted } from 'vue';
 import {
   Search, Menu, X, Home, Code2, Cpu, Wrench, Users, MessageCircle,
   Globe, Sparkles, BookOpen, FlaskConical, Heart, Trophy
 } from 'lucide-vue-next';
 import { usePreferencesStore } from '@/stores/preferences';
 import { useI18n } from '@/composables/useI18n';
+import GlassTabs from '../macos/liquid/GlassTabs.vue';
+import GlassMenu from '../macos/liquid/GlassMenu.vue';
+import type {Locale} from '@/composables/useI18n';
+function chooseLocale(value:string){setLocale(value as Locale)}
 import ThemeSwitcher from '../theme/ThemeSwitcher.vue';
 import ModeToggle from '../modern/ModeToggle.vue';
 import BrandMark from './BrandMark.vue';
@@ -109,6 +117,11 @@ const links = [
   { key: 'nav.contact', href: '#contact', icon: MessageCircle },
   { key: 'nav.blog', href: '/blog/', icon: BookOpen },
 ];
+
+const tabLinks = computed(() => [
+  {href:'#hero', name:locale.value==='ru'?'Главная':locale.value==='zh'?'首页':'Home'},
+  ...links.map(link=>({href:link.href,name:t(link.key)}))
+]);
 
 function logoClick() {
   logoClicks.value++;
@@ -553,9 +566,6 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll));
 }
 
 [data-theme="macos26"] .nav-inner {max-width:none;height:45px;gap:12px}
-[data-theme="macos26"] .nav-links {margin-right:auto;gap:0}
-[data-theme="macos26"] .nav-link {font-size:13px;color:white;padding:4px 8px}
-[data-theme="macos26"] .nav-link-icon {display:none}
 [data-theme="macos26"] .logo-text {font-size:14px;letter-spacing:0}
 [data-theme="macos26"] .logo-icon {width:21px;height:21px}
 [data-theme="macos26"] .nav-right {gap:8px}
@@ -565,7 +575,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll));
 .mac-search {display:grid;place-items:center}
 .mac-time {font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:1200px){
-  [data-theme="macos26"] .nav-links,.mac-time {display:none}
-  [data-theme="macos26"] :is(.mob-toggle,.mob-menu){display:flex}
+  .mac-time {display:none}
+
+}
+
+[data-theme="macos26"] .nav-right,[data-theme="macos26"] .nav-logo{flex-shrink:0}
+[data-theme="macos26"] .mob-toggle{display:none}
+@media(max-width:768px){
+  [data-theme="macos26"] .nav-inner{height:auto;flex-wrap:wrap;gap:6px;padding:6px 0}
+  [data-theme="macos26"] .nav-right{gap:5px}
 }
 </style>

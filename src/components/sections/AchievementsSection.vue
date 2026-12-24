@@ -7,7 +7,7 @@
       </header>
 
       <div class="ach-grid">
-        <article
+        <GlassCard
           v-for="(a, i) in achievements"
           :key="i"
           class="ach-card"
@@ -23,20 +23,21 @@
               <span v-if="a.tag" class="ach-tag">{{ tl(a.tag) }}</span>
               <span v-if="a.year" class="ach-year">{{ a.year }}</span>
             </div>
-            <a v-if="a.url" :href="a.url" target="_blank" rel="noopener" class="ach-link" :title="tl(a.title)">
+            <GlassButton as="a" v-if="a.url" :href="a.url" target="_blank" rel="noopener" class="ach-link" :title="tl(a.title)">
               <ExternalLink :size="15" />
-            </a>
+            </GlassButton>
           </div>
 
           <h3 class="ach-title">{{ tl(a.title) }}</h3>
           <p v-if="a.desc" class="ach-desc">{{ tl(a.desc) }}</p>
-        </article>
+        </GlassCard>
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { GlassButton, GlassCard } from '@/components/macos/liquid/components';
 import { ExternalLink } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';
 import { achievements } from '@/data/achievements';
