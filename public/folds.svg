@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+<radialGradient id="sky"><stop stop-color="#276cbd"/><stop offset="1" stop-color="#051331"/></radialGradient>
+<linearGradient id="silk" x1="0" x2=".95" y1=".2" y2=".65">
+<stop stop-color="#081852"/><stop offset=".21" stop-color="#0d4dcc"/><stop offset=".35" stop-color="#57ccff"/><stop offset=".42" stop-color="#1886ff"/><stop offset=".64" stop-color="#002297"/><stop offset=".86" stop-color="#1767ee"/><stop offset="1" stop-color="#85e3ff"/>
+</linearGradient>
+<path id="petal" d="M0 0C-320-52-633-316-401-452C-274-523-209-250-19-423C175-605 436-363 251-221C129-123 83-240 0 0Z" fill="url(#silk)" stroke="#8de2ff" stroke-width="1.2"/>
+</defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<g transform="translate(865 659)">
+<use href="#petal" transform="rotate(-67) scale(1.31)"/>
+<use href="#petal" transform="rotate(-46) scale(1.26)"/>
+<use href="#petal" transform="rotate(-27) scale(1.17)"/>
+<use href="#petal" transform="rotate(-8) scale(1.2)"/>
+<use href="#petal" transform="rotate(9) scale(1.21)"/>
+<use href="#petal" transform="rotate(27) scale(1.19)"/>
+<use href="#petal" transform="rotate(46) scale(1.24)"/>
+<use href="#petal" transform="rotate(62) scale(1.16)"/>
+<use href="#petal" transform="rotate(85) scale(1.16)"/>
+<use href="#petal" transform="rotate(98) scale(1.04)"/>
+<use href="#petal" transform="rotate(121) scale(1.1)"/>
+<use href="#petal" transform="rotate(139) scale(1.04)"/>
+<use href="#petal" transform="rotate(168) scale(0.91)"/>
+<use href="#petal" transform="rotate(195) scale(0.87)"/>
+<use href="#petal" transform="rotate(211) scale(0.83)"/>
+<use href="#petal" transform="rotate(231) scale(0.78)"/>
+<use href="#petal" transform="rotate(252) scale(0.69)"/>
+<use href="#petal" transform="rotate(274) scale(0.56)"/>
+<use href="#petal" transform="rotate(298) scale(0.48)"/>
+<use href="#petal" transform="rotate(325) scale(0.38)"/>
+</g></svg>

@@ -7,10 +7,10 @@
 [data-theme="macos26"] {
   --bg: #05060E;                          /* deep space */
   --bg-elevated: rgba(255, 255, 255, 0.09);
-  --bg-card: rgba(255, 255, 255, 0.06);   /* glass */
+  --bg-card: rgba(9, 21, 57, 0.52);   /* glass */
   --bg-sunken: #03040A;
   --glass: rgba(255, 255, 255, 0.07);
-  --glass-strong: rgba(255, 255, 255, 0.14);
+  --glass-strong: rgba(22, 41, 91, 0.7);
   --border: rgba(255, 255, 255, 0.14);
   --border-hover: rgba(255, 255, 255, 0.30);
   --text: #F6F6FF;
@@ -45,45 +45,25 @@
   --gradient-surface: none;
 }
 
-/* ── COSMOS: nebula + starfield ── */
+/* Static layered waves keep scrolling free of animated wallpaper effects. */
 html[data-theme="macos26"] body::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
   background:
-    radial-gradient(70vw 60vh at 15% -5%, rgba(122, 100, 255, 0.30), transparent 60%),
-    radial-gradient(65vw 55vh at 100% 20%, rgba(110, 231, 231, 0.16), transparent 60%),
-    radial-gradient(80vw 70vh at 60% 110%, rgba(196, 100, 220, 0.22), transparent 60%),
-    radial-gradient(120vw 120vh at 50% 50%, rgba(8, 10, 26, 0.0), #05060E 75%);
+    linear-gradient(100deg,#040c35aa,transparent 80%),
+    radial-gradient(ellipse 98% 82% at 105% 113%,#091437 34%,#2463bf 66%,#8caee8 67%,transparent 67.3%),
+    radial-gradient(ellipse 104% 89% at 9% -36%,#322167 44%,#6962bf 66%,#e3a8c9 77%,transparent 77.3%),
+    radial-gradient(ellipse 130% 89% at 7% -28%,#010739 75%,#3188df 89%,#75c2fb 90%,transparent 90.2%),
+    linear-gradient(163deg,#6026ae,#10278b 36%,#4785e8 51%,#061750 69%,#160c34);
 }
-html[data-theme="macos26"] body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background-image:
-    radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
-    radial-gradient(1px 1px at 120px 80px, rgba(255,255,255,0.9), transparent),
-    radial-gradient(1.5px 1.5px at 200px 160px, #cfe0ff, transparent),
-    radial-gradient(1px 1px at 80px 200px, rgba(255,255,255,0.8), transparent),
-    radial-gradient(1.5px 1.5px at 260px 40px, #ffe9cf, transparent),
-    radial-gradient(1px 1px at 320px 260px, rgba(255,255,255,0.85), transparent);
-  background-repeat: repeat;
-  background-size: 360px 360px;
-  opacity: 0.8;
-  animation: macStars 6s ease-in-out infinite;
-}
-@keyframes macStars { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.85; } }
-
 html[data-theme="macos26"] ::selection { background: rgba(122, 162, 255, 0.5); color: #fff; }
 
 /* ── glass utility used by cards/nav ── */
 html[data-theme="macos26"] .nav.scrolled {
   background: rgba(20, 20, 32, 0.5);
-  backdrop-filter: blur(40px) saturate(1.8);
+  backdrop-filter: blur(16px) saturate(1.8);
   border-bottom: 1px solid var(--border);
 }
 html[data-theme="macos26"] .logo-text { font-family: var(--font-display); font-weight: 600; }
@@ -158,7 +138,7 @@ html[data-theme="macos26"] .email-card {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(30px) saturate(1.6);
+  backdrop-filter: none;
 }
 html[data-theme="macos26"] .proj-card:hover,
 html[data-theme="macos26"] .friend-card:hover,
@@ -181,3 +161,14 @@ html[data-theme="macos26"] h2 { font-family: var(--font-display); font-weight: 6
 
 /* leave room for the Dock */
 html[data-theme="macos26"] body { padding-bottom: 92px; }
+
+html[data-theme="macos26"] .nav {
+  background: linear-gradient(180deg,#14204478, #10224944);
+  backdrop-filter: saturate(160%) blur(16px);
+  box-shadow: inset 0 -1px #fff2;
+}
+html[data-theme="macos26"] .hero-title { text-shadow: 0 2px 20px #00143e77; }
+html[data-theme="macos26"] :is(.hero-sub,.hero-note,.sec-header p){color:#f3f7ff}
+@media(prefers-reduced-transparency:reduce){
+  html[data-theme="macos26"] :is(.nav,.mac-dock,.mac-spot,.mac-about){backdrop-filter:none;background:#15203e}
+}
