@@ -93,7 +93,11 @@ for (const r of repos) {
     }
     // latest release tag, if the repo publishes releases
     try {
-      const rel = await gh(`https://api.github.com/repos/${USER}/${r.name}/releases/latest`);
+      const releases = `https://api.github.com/repos/${USER}/${r.name}/releases`;
+      // Kumir ships public alphas, which GitHub excludes from /latest.
+      const rel = r.name.toLowerCase() === 'kumir3-core'
+        ? (await gh(releases)).find(item => !item.draft)
+        : await gh(releases + '/latest');
       if (rel && rel.tag_name) repoMap[r.name.toLowerCase()].release = rel.tag_name;
     } catch (e) {
       // no releases → skip

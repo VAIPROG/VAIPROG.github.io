@@ -51,16 +51,6 @@
               <Mail :size="20" />
             </div>
             <div class="social-info">
-              <span class="social-name">Email (Legacy)</span>
-              <span class="social-handle">{{ copiedEmail === 'vadim@vai-rice.space' ? t('contact.copied') : 'vadim@vai-rice.space' }}</span>
-            </div>
-          </button>
-
-          <button class="social-card email" @click="copyEmail('vadim@vai-rice.space')">
-            <div class="social-icon">
-              <Mail :size="20" />
-            </div>
-            <div class="social-info">
               <span class="social-name">Email (Primary)</span>
               <span class="social-handle">{{ copiedEmail === 'vadim@vai-rice.space' ? t('contact.copied') : 'vadim@vai-rice.space' }}</span>
             </div>
@@ -141,8 +131,13 @@ const copiedEmail = ref<string | null>(null);
 const copiedCrypto = ref<string | null>(null);
 
 const projectEmails = [
+  { email: 'just@vai-prog.ru', label: 'Kumir 3', color: '#DEA584', icon: Code2 },
+  { email: 'miku@vai-rice.space', label: 'Hatsune Miku Editor Theme', color: '#39C5BB', icon: Code2 },
+  { email: 'vadim@filian.wiki', label: 'FilianWIKI', color: '#BA96FF', icon: BookOpen },
+  { email: 'vadim@snackers.wiki', label: 'Snackers Wiki', color: '#FF79B2', icon: BookOpen },
+  { email: 'vadim@filian.ru', label: 'Snackers RU', color: '#7AA2FF', icon: Globe },
   { email: 'business@vai-rice.space', label: 'Partnerships', color: '#F59E0B', icon: Megaphone },
-  { email: 'architect@vai-rice.space', label: 'AmneziaWG', color: '#3B82F6', icon: Shield },
+  { email: 'architect@vai-rice.space', label: 'Any-Tech-ARCHITECT', color: '#3B82F6', icon: Shield },
   { email: 'the-wall-dev@vai-rice.space', label: 'The Wall / Filian', color: '#A855F7', icon: Code2 },
   { email: 'vadim+github@vai-rice.space', label: 'Social / GitHub', color: '#10B981', icon: User },
   { email: 'vadim@vai-rice.space', label: 'General', color: '#EF4444', icon: Mail },
@@ -150,6 +145,7 @@ const projectEmails = [
 
 const socials = [
   { name: 'GitHub', handle: '@VAIPROG', url: 'https://github.com/VAIPROG', icon: Github, brand: siGithub, class: 'gh' },
+  { name: 'Kumir 3 · Telegram', handle: '@kumir3com', url: 'https://t.me/kumir3com', icon: MessageCircle, brand: siTelegram, class: 'tg' },
   { name: 'Telegram', handle: '@vscreator_life', url: 'https://t.me/vscreator_life', icon: MessageCircle, brand: siTelegram, class: 'tg' },
   { name: 'Twitch', handle: 'VAI_PROG', url: 'https://twitch.tv/VAI_PROG', icon: Twitch, brand: siTwitch, class: 'tw' },
   { name: 'X / Twitter', handle: '@VAI_PROG', url: 'https://x.com/VAI_PROG', icon: Twitter, brand: siX, class: 'x' },
