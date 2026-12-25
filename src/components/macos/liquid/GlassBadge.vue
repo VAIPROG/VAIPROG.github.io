@@ -25,7 +25,7 @@ watch(
     if (
       !el ||
       matchMedia(
-        '(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (forced-colors: active)',
+        '(pointer: coarse), (max-width: 768px), (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (forced-colors: active)',
       ).matches
     )
       return;

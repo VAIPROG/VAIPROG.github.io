@@ -20,9 +20,9 @@ function glassComponent(card: boolean) {
           const reduced = matchMedia(
             '(prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce), (forced-colors: active)',
           );
-          // Keep document glass composited by the browser on phones. Offscreen
-          // canvas snapshots can lag a fast scroll or a translated title reflow.
-          const phoneArticle = !!canvas.closest('.blog-root');
+          // Keep list items painted while scrolling. Their CSS glass needs no
+          // canvas snapshots, GPU uploads or per-item observers on touch screens.
+          const inList = !!canvas.closest('.blog-root, .lic-root, .main-page > section:not(.hero)');
           const compact = matchMedia('(max-width: 768px), (pointer: coarse)');
           let visible = false,
             generation = 0;
@@ -31,7 +31,7 @@ function glassComponent(card: boolean) {
             const token = ++generation;
             stop?.();
             stop = undefined;
-            if (!visible || reduced.matches || (phoneArticle && compact.matches) || !canvas) return;
+            if (!visible || reduced.matches || !canvas) return;
             const kit = await import('./layer');
             if (token !== generation || !canvas.isConnected) return;
             if (!document.getElementById('liquid-glass-styles')) {
@@ -55,21 +55,35 @@ function glassComponent(card: boolean) {
                   },
             );
           }
+          // Do not allocate a large WebGL layer for a card passing through the
+          // viewport in one or two frames. CSS paints the card from frame one.
+          let mountTimer = 0;
           const io = new IntersectionObserver(
             (entries) => {
               const entry = entries[entries.length - 1];
               if (visible === entry.isIntersecting) return;
               visible = entry.isIntersecting;
-              void update();
+              clearTimeout(mountTimer);
+              if (visible && inList) mountTimer = window.setTimeout(update, 100);
+              else void update();
             },
             { rootMargin: '160px 48px' },
           );
-          io.observe(canvas.parentElement!);
-          if (phoneArticle) compact.addEventListener('change', update);
+          function observe() {
+            if (inList && compact.matches) {
+              clearTimeout(mountTimer);
+              io.disconnect();
+              visible = false;
+              void update();
+            } else if (canvas?.parentElement) io.observe(canvas.parentElement);
+          }
+          observe();
+          if (inList) compact.addEventListener('change', observe);
           reduced.addEventListener('change', update);
           cleanup(() => {
-            if (phoneArticle) compact.removeEventListener('change', update);
+            if (inList) compact.removeEventListener('change', observe);
             generation++;
+            clearTimeout(mountTimer);
             io.disconnect();
             reduced.removeEventListener('change', update);
             stop?.();

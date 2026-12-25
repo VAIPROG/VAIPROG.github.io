@@ -300,6 +300,9 @@ canvas {
     0 6px 16px #0002;
   backdrop-filter: blur(18px) saturate(160%);
 }
+@media (pointer: coarse), (max-width: 768px) {
+  .search-space:not(.expanded) .search-surface:not([data-glass-ready]) :is(.clip,[data-glass-drop]) {backdrop-filter:none}
+}
 .search-surface:not([data-glass-ready]).apart .clip {
   margin-right: 112px;
 }

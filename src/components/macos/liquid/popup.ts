@@ -1417,11 +1417,19 @@ export function createMorph(matchWidth: boolean, opening: GlassPopupOpening, fro
     ro.observe(el)
     // A scroll changes what lies behind, never the glass: colours and sizes are not read again.
     // (When it is the page that scrolls, the glass and what is behind it go by together.)
-    const onScroll = (ev: Event) => {
-      if (!(ev.target instanceof Element)) for (const p of [...pages, panelPage]) if (p) p.scrolled = true
+    let scrollTimer = 0
+    const refreshGlass = () => {
       if (triggerView) triggerView.repaint = true
       if (panelView) panelView.repaint = true
       e.wake()
+    }
+    const onScroll = (ev: Event) => {
+      const documentScroll = !(ev.target instanceof Element)
+      if (documentScroll) for (const p of [...pages, panelPage]) if (p) p.scrolled = true
+      // Closed toolbar buttons stay painted. Refresh their backdrop once per fling.
+      clearTimeout(scrollTimer)
+      if (documentScroll && !panelView) scrollTimer = window.setTimeout(refreshGlass, 120)
+      else refreshGlass()
     }
     addEventListener('scroll', onScroll, { passive: true, capture: true })
     e.add(view)
@@ -1445,6 +1453,7 @@ export function createMorph(matchWidth: boolean, opening: GlassPopupOpening, fro
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       io.disconnect()
       ro.disconnect()
+      clearTimeout(scrollTimer)
       removeEventListener('scroll', onScroll, { capture: true })
       for (const p of pages) clearTimeout(p.timer)
       delete el.dataset.glassReady

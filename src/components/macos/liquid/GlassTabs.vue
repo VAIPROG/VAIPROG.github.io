@@ -19,6 +19,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import { useSectionTracker } from '@/composables/useSectionTracker';
 import { onMounted, onBeforeUnmount, watch, ref } from 'vue';
 const props = defineProps<{ links: { name: string; href: string }[] }>();
 const lens = ref<HTMLCanvasElement>(),
@@ -30,7 +31,6 @@ const placement = ref({});
 const sync = { current: null as null | ((slide: boolean) => void) };
 const anchors = () => Array.from(track.value?.querySelectorAll('a') ?? []);
 let disposed = false,
-  frame = 0,
   wait = 0;
 let releaseLens: (() => void) | undefined, releaseBase: (() => void) | undefined, resize: ResizeObserver;
 function place() {
@@ -42,20 +42,9 @@ function place() {
   if (a.offsetLeft < v.scrollLeft || a.offsetLeft + a.offsetWidth > v.scrollLeft + v.clientWidth)
     v.scrollLeft = a.offsetLeft - (v.clientWidth - a.offsetWidth) / 2;
 }
-function follow() {
-  frame = 0;
-  if (wait) return;
-  let next = '#hero';
-  for (const link of props.links) {
-    if (!link.href.startsWith('#')) continue;
-    const section = document.getElementById(link.href.slice(1));
-    if (section && section.getBoundingClientRect().top <= Math.min(180, innerHeight * 0.28)) next = link.href;
-  }
-  active.value = next;
-}
-function schedule() {
-  if (!frame) frame = requestAnimationFrame(follow);
-}
+const follow = useSectionTracker(hash => {
+  if (!wait) active.value = hash;
+}, 0.28, 180);
 function activate(href: string) {
   if (!href.startsWith('#')) return;
   active.value = href;
@@ -82,11 +71,9 @@ function navigate(e: KeyboardEvent) {
 }
 watch([active, () => props.links], place, { flush: 'post' });
 onMounted(async () => {
-  follow();
   place();
   resize = new ResizeObserver(place);
   resize.observe(track.value!);
-  window.addEventListener('scroll', schedule, { passive: true });
   if (
     matchMedia(
       '(prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (forced-colors: active)',
@@ -106,8 +93,6 @@ onBeforeUnmount(() => {
   disposed = true;
   resize?.disconnect();
   clearTimeout(wait);
-  cancelAnimationFrame(frame);
-  window.removeEventListener('scroll', schedule);
   releaseLens?.();
   releaseBase?.();
 });

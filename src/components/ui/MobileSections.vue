@@ -4,7 +4,8 @@
   </GlassMenu>
 </template>
 <script setup lang="ts">
-import { computed, ref, onMounted, onUnmounted } from 'vue';
+import { useSectionTracker } from '@/composables/useSectionTracker';
+import { computed, ref } from 'vue';
 import { Menu } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';
 import GlassMenu from '../macos/liquid/GlassMenu.vue';
@@ -23,17 +24,5 @@ function navigate(value: string) {
   current.value = value;
   location.assign(value.startsWith('#') && location.pathname !== '/' ? '/' + value : value);
 }
-let sections: HTMLElement[] = [];
-function updateCurrent() {
-  const anchor = Math.min(160, innerHeight * 0.3);
-  const visible = sections.filter(section => section.getBoundingClientRect().top <= anchor);
-  current.value = '#' + (visible.at(-1)?.id || 'hero');
-}
-onMounted(() => {
-  if (location.pathname !== '/') return;
-  sections = Array.from(document.querySelectorAll('.main-page > section[id]'));
-  updateCurrent();
-  window.addEventListener('scroll', updateCurrent, { passive: true });
-});
-onUnmounted(() => window.removeEventListener('scroll', updateCurrent));
+useSectionTracker(hash => { current.value = hash }, 0.3, 160);
 </script>

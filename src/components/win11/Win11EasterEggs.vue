@@ -385,8 +385,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(47, 51, 101, 0.88);
-  backdrop-filter: blur(15px) saturate(1.6);
+  background: linear-gradient(105deg, #242941, #323859 55%, #262a45);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .w11-tb-center {

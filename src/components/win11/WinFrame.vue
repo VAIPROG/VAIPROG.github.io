@@ -35,6 +35,7 @@
   </div>
 </template>
 <script setup lang="ts">
+import { useSectionTracker } from '@/composables/useSectionTracker';
 import { computed, ref, onMounted, onUnmounted, type Component } from 'vue';
 import { ArrowLeft, Menu, House, UserRound } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';
@@ -106,23 +107,9 @@ function step(e: KeyboardEvent) {
     list[pos[e.key]].focus();
   }
 }
-let sections: HTMLElement[] = [];
-function track() {
-  const active = sections.filter((s) => s.getBoundingClientRect().top <= innerHeight * 0.32).pop();
-  if (active) current.value = '#' + active.id;
-}
-onMounted(() => {
-  breakpoint.addEventListener('change', resize);
-  if (home) {
-    sections = Array.from(document.querySelectorAll('.main-page > section[id]'));
-    track();
-    window.addEventListener('scroll', track, { passive: true });
-  }
-});
-onUnmounted(() => {
-  breakpoint.removeEventListener('change', resize);
-  window.removeEventListener('scroll', track);
-});
+useSectionTracker(hash => { current.value = hash }, 0.32);
+onMounted(() => breakpoint.addEventListener('change', resize));
+onUnmounted(() => breakpoint.removeEventListener('change', resize));
 </script>
 <style scoped>
 .win-frame {
@@ -135,8 +122,7 @@ onUnmounted(() => {
 nav {
   position: fixed;
   left: 0;
-  background: #1c2029ed;
-  backdrop-filter: blur(36px);
+  background: linear-gradient(125deg, #202432, #1b1e26);
 }
 .titlebar {
   top: 0;

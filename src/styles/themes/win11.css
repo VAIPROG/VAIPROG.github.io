@@ -155,7 +155,7 @@ html[data-theme="win11"] .email-card {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  backdrop-filter: blur(10px);
+  backdrop-filter: none;
 }
 html[data-theme="win11"] .proj-card:hover,
 html[data-theme="win11"] .friend-card:hover,
@@ -325,4 +325,10 @@ html[data-theme="win11"] .win-frame {
       height:16px;width:3px;background:var(--primary);border-radius:3px;
     }
   }
+}
+html[data-theme="win11"] {
+  .main-page .avatar-ring {animation:none;filter:none}
+  .blog-root :is(.blog-masthead,.blog-post-head,.blog-featured){backdrop-filter:none}
+  .blog-root .blog-masthead {background-color:#24293bef}
+  .windows .search-surface button[data-glass-drop] {backdrop-filter:none}
 }
