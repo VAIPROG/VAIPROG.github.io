@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T04:28:51.574Z",
+  "generatedAt": "2026-12-25T12:59:42.887Z",
   "user": {
     "repos": 43,
     "publicRepos": 43,
@@ -8,47 +8,47 @@
     "followers": 58,
     "following": 18
   },
-  "linesOfCode": 598661,
+  "linesOfCode": 606402,
   "languages": [
     {
       "name": "Rust",
-      "bytes": 7811198,
-      "lines": 229741,
-      "percent": 38.2,
+      "bytes": 7821633,
+      "lines": 230048,
+      "percent": 37.8,
       "color": "#dea584"
     },
     {
       "name": "TypeScript",
-      "bytes": 5988867,
-      "lines": 181481,
-      "percent": 29.3,
+      "bytes": 6182661,
+      "lines": 187353,
+      "percent": 29.9,
       "color": "#3178c6"
     },
     {
       "name": "HTML",
-      "bytes": 1756398,
-      "lines": 41819,
-      "percent": 8.6,
+      "bytes": 1758159,
+      "lines": 41861,
+      "percent": 8.5,
       "color": "#e34c26"
     },
     {
       "name": "Python",
-      "bytes": 1267914,
-      "lines": 42264,
-      "percent": 6.2,
+      "bytes": 1268862,
+      "lines": 42295,
+      "percent": 6.1,
       "color": "#3572A5"
     },
     {
       "name": "Vue",
-      "bytes": 924107,
-      "lines": 27180,
-      "percent": 4.5,
+      "bytes": 955269,
+      "lines": 28096,
+      "percent": 4.6,
       "color": "#41b883"
     },
     {
       "name": "CSS",
-      "bytes": 733073,
-      "lines": 26181,
+      "bytes": 749111,
+      "lines": 26754,
       "percent": 3.6,
       "color": "#563d7c"
     },
