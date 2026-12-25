@@ -199,3 +199,130 @@ html:is([data-theme="win11"], [data-theme="macos26"]) .main-page :is(.proj-link,
   width: 32px;
   height: 32px;
 }
+
+/* Browser adaptation of microsoft/microsoft-ui-xaml @ 15281d65
+   controls/dev/{NavigationView,CommonStyles,AutoSuggestBox}. MIT, see /winui-LICENSE.txt. */
+html[data-theme="win11"] {
+  --open-pane: 264px;
+  --pane: var(--open-pane);
+  --control-fill: #ffffff0f;
+  --control-hover: #ffffff15;
+  --control-down: #ffffff08;
+  --card-fill: #ffffff0d;
+  --page-layer: #24252a;
+  scroll-padding-top: 52px;
+  color-scheme: dark;
+  &:has(.win-frame:not(.expanded)) { --pane: 48px; }
+  @media(max-width:1007px) { --pane:48px; }
+  @media(max-width:640px) { &, &:has(.win-frame:not(.expanded)) { --pane:0px; } }
+  :is(.main-page,.blog-root,.lic-root) {
+    padding:48px 0 0 var(--pane);
+    background:transparent;
+    --bg-card:var(--card-fill);
+  }
+  .main-page > * { animation:none; opacity:1; }
+  .main-page > :is(section,footer), .blog-root .blog-page, .lic-root .lic {
+    background:var(--page-layer);
+    scroll-margin-top:0;
+  }
+  .main-page > section:not(.hero) {padding-block:36px;}
+  .blog-root .blog-page, .lic-root .lic {padding-top:32px;border-top-left-radius:8px;}
+  .blog-root fluent-progress-bar.blog-progress {top:48px;left:var(--pane);width:calc(100% - var(--pane));}
+  .main-page .hero,.blog-root .blog-masthead,.blog-root .blog-post-head {
+    background:linear-gradient(90deg,#1b202efc 0%,#1d2232ed 35%,#1a233741),
+      linear-gradient(0deg,var(--page-layer),transparent 60%),url('/folds.svg') center 45% / cover;
+    border-radius:8px 8px 0 0;
+  }
+  .main-page .hero {min-height:0;padding:36px clamp(20px,4vw,56px) 12px}
+  .hero .hero-inner {display:block}
+  .hero .hero-left {max-width:none}
+  .hero .hero-left > p {max-width:min(65%,660px);font:14px/20px var(--font-body);margin-bottom:8px;letter-spacing:0;text-transform:none;color:#ffffffca}
+  .hero .hero-left .hero-sub {font-size:20px;line-height:28px;color:white}
+  .hero .hero-title {font:600 40px/52px var(--font-display);letter-spacing:-.03em;margin:0 0 8px}
+  .hero .hero-right {position:absolute;top:12px;right:5%}
+  .hero .avatar-wrap {width:clamp(140px,15vw,200px);height:auto;aspect-ratio:1}
+  .hero .hero-acts {margin:20px 0 32px;gap:8px}
+  .hero .hero-marquee,.hero .hero-bg {display:none}
+  .hero .gh-stats {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .hero .gh-stat {
+    padding:18px;border-radius:8px;background:#32343bec;border:1px solid #ffffff12;
+    box-shadow:0 2px 4px #0002;gap:4px;overflow-wrap:anywhere;
+  }
+  .gh-stat svg {color:#60cdff;margin-bottom:8px}
+  .gh-stat:nth-child(2) svg {color:#ffd760;fill:#ffd76033}
+  .gh-stat:nth-child(3) svg {color:#c9a5ff}
+  .gh-stat:nth-child(4) svg {color:#78dbba}
+  .hero .gh-stat .gh-num {font:600 20px/28px var(--font-display)}
+  .hero .gh-stat .gh-lbl {font:14px/20px var(--font-body);letter-spacing:0;text-transform:none;color:#ffffffd0}
+  .hero .hero-left .gh-updated {font-size:12px;color:#ffffffad}
+  @media(max-width:760px) {
+    .hero .gh-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .hero .gh-stat {padding:12px}
+    .hero .hero-left > p {max-width:100%}
+    .hero .hero-right {top:0;right:0}
+    .hero .avatar-wrap {width:56px;height:56px}
+    .hero .hero-left .hero-aka {padding-right:64px;min-height:60px}
+    .hero .hero-title {font-size:30px;line-height:38px}
+  }
+  .main-page .sec-header h2,.blog-root :is(.blog-masthead,.blog-post-head) h1 {
+    font:600 clamp(24px,3vw,32px)/1.25 var(--font-display);letter-spacing:-.015em;
+  }
+  .blog-root .blog-featured h2 {font:600 24px/32px var(--font-display)}
+  .blog-root :is(.blog-entry,.blog-prose,.blog-featured,.blog-empty),
+  .main-page :is(.proj-card,.friend-card,.community-card,.skill-col,.trophy-card,.social-card,.email-card,.about-main,.hiring-inner) {
+    background:var(--card-fill);border:1px solid #0002;border-radius:8px;
+    box-shadow:0 1px 2px #0001;backdrop-filter:none;
+  }
+  .blog-root :is(.blog-entry,.blog-featured):hover,
+  .main-page :is(.proj-card,.friend-card,.community-card,.trophy-card,.social-card,.email-card):hover {
+    background:var(--control-hover);transform:none;
+  }
+  .blog-root .blog-wrap {--text-muted:#ffffffcc;--text-dim:#ffffffac}
+  .blog-root .blog-masthead {overflow:visible}
+  .blog-root :is(.blog-kicker,.blog-post-meta,.blog-entry-meta,.blog-tag,.blog-read) {
+    font:400 13px/18px var(--font-body);letter-spacing:normal;text-transform:none;
+  }
+  .blog-root .blog-tagbar {gap:6px}
+  .blog-root .blog-footer {background:#202126}
+  :is(.blog-root,.main-page,.lic-root) :is(fluent-button,fluent-anchor-button):not(.proj-link,.ach-link,.social-link) {
+    font:400 14px/20px var(--font-body);letter-spacing:normal;text-transform:none;
+    padding:5px 11px 6px;min-height:32px;
+  }
+  :is(.blog-root,.main-page,.lic-root) :is(fluent-button,fluent-anchor-button,.lang-btn,.ts-toggle) {
+    background:var(--control-fill);border:1px solid #ffffff12;border-top-color:#ffffff18;
+    box-shadow:0 1px 1px #0002;border-radius:4px;color:white;transform:none;
+    transition:background-color .083s linear;
+    &:hover {background:var(--control-hover);transform:none}
+    &:active {background:var(--control-down);color:#ffffffc9}
+    &:is([appearance=primary],.active) {
+      background:#60cdff;color:#000e;border-color:transparent;border-bottom-color:#0003;
+      &:hover{background:#58bce9}
+      &:active{background:#50abd5;color:#0009}
+    }
+    &[disabled] {background:var(--control-down);color:#ffffff5c}
+  }
+  :is(a,button,fluent-button,fluent-anchor-button):focus-visible {outline:2px solid white;outline-offset:2px}
+  .windows .search-surface .search-line {padding:0 10px;gap:6px}
+  .windows .query-action {order:2;margin-right:-7px;border-radius:4px}
+  .windows .search-line button:hover {background:var(--control-hover)}
+  .windows .search-line input {font:400 14px/20px var(--font-body)}
+  .windows .search-surface .clip {background:#38393efc;backdrop-filter:none}
+  .windows .search-surface:focus-within .clip {background:#1e1e20;box-shadow:inset 0 0 0 1px #ffffff12,0 4px 15px #0004}
+  .windows .search-surface:focus-within .search-line {box-shadow:inset 0 -2px #60cdff}
+  .windows .choices {background:#303034}
+}
+html[data-theme="win11"] .win-frame {
+  .lang-menu,.ts-menu {
+    padding:4px;background:#2b2b2efa;border:1px solid #ffffff14;
+    border-radius:8px;box-shadow:var(--shadow-md);
+  }
+  :is(.lang-opt,.ts-opt) {
+    position:relative;min-height:36px;padding-inline:12px;
+    border-radius:4px;color:white;font:14px/20px var(--font-body);
+    &:hover,&.active {background:var(--control-fill)}
+    &.active::before {
+      content:'';position:absolute;left:0;top:calc(50% - 8px);
+      height:16px;width:3px;background:var(--primary);border-radius:3px;
+    }
+  }
+}

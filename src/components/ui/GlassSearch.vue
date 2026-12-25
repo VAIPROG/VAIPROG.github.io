@@ -10,7 +10,10 @@
       <canvas v-if="mac" ref="canvas" aria-hidden="true" />
       <div class="clip">
         <div class="search-line">
-          <Search :size="17" aria-hidden="true" />
+          <Search v-if="mac" :size="17" aria-hidden="true" />
+          <button v-else class="query-action" type="button" :aria-label="placeholder" @click="searchAction">
+            <Search :size="15" aria-hidden="true" />
+          </button>
           <input
             ref="input"
             v-model="query"
@@ -146,6 +149,10 @@ function move(delta: number) {
   } else if (rows.value.length) index.value = (index.value + delta + rows.value.length) % rows.value.length;
   nextTick(() => document.getElementById(id + '-' + index.value)?.scrollIntoView({ block: 'nearest' }));
 }
+function searchAction() {
+  if (query.value.trim() && rows.value[index.value]) pick(rows.value[index.value]);
+  else browse("browse");
+}
 function enter(e: KeyboardEvent) {
   if (!e.isComposing && open.value && rows.value[index.value]) {
     e.preventDefault();
@@ -154,6 +161,7 @@ function enter(e: KeyboardEvent) {
 }
 function pick(r: Item) {
   if (r.href) {
+    if (r.href.startsWith("#")) { clear(); input.value?.blur(); }
     location.assign(r.href);
     return;
   }
@@ -164,7 +172,7 @@ function pick(r: Item) {
   input.value?.focus();
   focused.value = false;
 }
-const rest = computed(() => (mac.value ? 48 : 40));
+const rest = computed(() => (mac.value ? 48 : 32));
 const height = ref(rest.value);
 let raf = 0,
   velocity = 0;
@@ -379,8 +387,8 @@ button:hover {
   outline-offset: -2px;
 }
 .windows {
-  --line: 40px;
-  height: 40px;
+  --line: 32px;
+  height: 32px;
 }
 .windows .search-surface {
   border-radius: 4px;

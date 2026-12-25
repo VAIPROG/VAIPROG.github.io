@@ -1,5 +1,6 @@
 <template>
-  <nav class="nav" :class="{ scrolled: isScrolled }">
+  <WinFrame v-if="store.theme==='win11'" :links="links" @logo="logoClick" />
+  <nav v-else class="nav" :class="{ scrolled: isScrolled }">
     <div class="nav-inner">
       <!-- Logo -->
       <a href="#" class="nav-logo" @click.prevent="logoClick">
@@ -83,6 +84,7 @@ function chooseLocale(value:string){setLocale(value as Locale)}
 import ThemeSwitcher from '../theme/ThemeSwitcher.vue';
 import ModeToggle from '../modern/ModeToggle.vue';
 import BrandMark from './BrandMark.vue';
+import WinFrame from "../win11/WinFrame.vue";
 
 const store = usePreferencesStore();
 const { t, locale, availableLocales, setLocale } = useI18n();

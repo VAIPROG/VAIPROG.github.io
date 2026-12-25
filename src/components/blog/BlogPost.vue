@@ -1,7 +1,7 @@
 <template>
   <div class="blog-root">
     <DesktopShell/>
-    <nav class="blog-nav">
+    <nav v-if="store.theme !== 'win11'" class="blog-nav">
       <a href="/" class="blog-nav-home"><BrandMark :size="20" /> VAI_PROG</a>
       <span class="blog-nav-tag">{{ t('blog.journal') }}</span>
       <span class="blog-nav-spacer"></span>

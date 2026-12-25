@@ -1,7 +1,7 @@
 <template>
   <div class="lic-root">
     <DesktopShell/>
-    <nav class="blog-nav">
+    <nav v-if="store.theme !== 'win11'" class="blog-nav">
       <a href="/" class="blog-nav-home"><BrandMark :size="20" /> VAI_PROG</a>
       <span class="blog-nav-tag">{{ t('nav.license') }}</span>
       <span class="blog-nav-spacer"></span>
@@ -20,6 +20,8 @@ import BlogControls from './blog/BlogControls.vue';
 import LicenseSection from './sections/LicenseSection.vue';
 import BrandMark from './ui/BrandMark.vue';
 
+import { usePreferencesStore } from "@/stores/preferences";
+const store = usePreferencesStore();
 const { t } = useI18n();
 </script>
 

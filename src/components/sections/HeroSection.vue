@@ -36,18 +36,22 @@
         <!-- GitHub stats -->
         <div v-if="ghStats" class="gh-stats">
           <div class="gh-stat">
+            <FolderGit2 v-if="store.theme === 'win11'" :size="24" :stroke-width="1.6" aria-hidden="true"/>
             <span class="gh-num">{{ ghStats.repos }}</span>
             <span class="gh-lbl">{{ tc('hero.stats.repos', ghStats.repos) }}</span>
           </div>
           <div class="gh-stat">
+            <Star v-if="store.theme === 'win11'" :size="24" :stroke-width="1.6" aria-hidden="true"/>
             <span class="gh-num">{{ fmt(ghStats.stars) }}</span>
             <span class="gh-lbl">{{ tc('hero.stats.stars', ghStats.stars) }}</span>
           </div>
           <div class="gh-stat">
+            <GitFork v-if="store.theme === 'win11'" :size="24" :stroke-width="1.6" aria-hidden="true"/>
             <span class="gh-num">{{ fmt(ghStats.forks) }}</span>
             <span class="gh-lbl">{{ tc('hero.stats.forks', ghStats.forks) }}</span>
           </div>
           <div v-if="ghStats.followers != null" class="gh-stat">
+            <Users v-if="store.theme === 'win11'" :size="24" :stroke-width="1.6" aria-hidden="true"/>
             <span class="gh-num">{{ fmt(ghStats.followers) }}</span>
             <span class="gh-lbl">{{ tc('hero.stats.followers', ghStats.followers) }}</span>
           </div>
@@ -78,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import { FolderGit2, Star, GitFork, Users } from "lucide-vue-next";
 import { GlassButton } from '@/components/macos/liquid/components';
 import { ref, onMounted, onUnmounted, computed } from 'vue';
 import { useI18n } from '@/composables/useI18n';
