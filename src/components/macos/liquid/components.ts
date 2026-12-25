@@ -79,6 +79,10 @@ function glassComponent(card: boolean) {
       return () => {
         const enabled = store.theme === 'macos26';
         const content = slots.default?.() ?? [];
+        if (!card && store.theme === 'win11') {
+          const tag = props.as === 'a' ? 'fluent-anchor-button' : 'fluent-button';
+          return h(tag, {appearance:props.tint ? 'primary' : undefined, type:tag==='fluent-button'?'button':undefined},content);
+        }
         return h(
           props.as,
           {

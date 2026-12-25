@@ -7,7 +7,10 @@
       </header>
 
       <!-- Search -->
-      <div class="fr-search">
+      <GlassSearch v-if="store.theme==='macos26'||store.theme==='win11'" v-model="q"
+        :placeholder="t('friends.search')" :items="[...bestFriends,...regularFriends].map(x=>({label:nameOf(x)}))"
+        :tags="[...bestFriends,...regularFriends].flatMap(tagsOf)" />
+      <div v-else class="fr-search">
         <Search :size="16" class="fr-search-ico" />
         <input
           v-model="q"
@@ -58,6 +61,9 @@
 </template>
 
 <script setup lang="ts">
+import {usePreferencesStore} from '@/stores/preferences';
+import GlassSearch from '../ui/GlassSearch.vue';
+const store=usePreferencesStore();
 import { GlassButton, GlassCard } from '@/components/macos/liquid/components';
 import { ref, computed, defineComponent, h } from 'vue';
 import { Plus, Star, Cake, MapPin, Search } from 'lucide-vue-next';

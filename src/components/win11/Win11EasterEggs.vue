@@ -181,6 +181,7 @@ import WinLogo from './WinLogo.vue';
 
 const store = usePreferencesStore();
 const isWin11 = computed(() => store.theme === 'win11');
+watch(isWin11, active => { if (active) void import('./fluent'); }, { immediate: true });
 
 const startOpen = ref(false);
 const bsodOn = ref(false);
@@ -312,7 +313,11 @@ function launch(target?: string | App) {
 let timers: number[] = [];
 function go(url: string) {
   if (url.startsWith('#')) {
-    document.querySelector(url)?.scrollIntoView({ behavior: 'smooth' });
+    const section = document.querySelector(url);
+    if (section) section.scrollIntoView({ behavior: 'smooth' });
+    else location.assign('/' + url);
+  } else if (url.startsWith('/')) {
+    location.assign(url);
   } else {
     window.open(url, '_blank', 'noopener');
   }
@@ -480,8 +485,8 @@ footer svg {
   bottom: 10px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(834px, 97vw);
-  height: min(866px, 100% - 18px);
+  width: min(clamp(642px, 58vw, 834px), 97vw);
+  height: min(clamp(726px, 91vh, 866px), 100% - 18px);
   display: grid;
   grid-template-rows: 64px 1fr 64px;
   overflow: hidden;

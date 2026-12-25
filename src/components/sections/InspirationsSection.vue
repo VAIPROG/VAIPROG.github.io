@@ -7,7 +7,10 @@
       </header>
 
       <!-- Search -->
-      <div class="insp-search">
+      <GlassSearch v-if="store.theme==='macos26'||store.theme==='win11'" v-model="q"
+        :placeholder="t('inspirations.search')" :items="filtered.map(x=>({label:nameOf(x)}))"
+        :tags="filtered.flatMap(tagsOf)" />
+      <div v-else class="insp-search">
         <Search :size="16" class="insp-search-ico" />
         <input
           v-model="q"
@@ -28,6 +31,10 @@
 </template>
 
 <script setup lang="ts">
+import {usePreferencesStore} from '@/stores/preferences';
+import GlassSearch from '../ui/GlassSearch.vue';
+const store=usePreferencesStore();
+import { GlassCard } from '../macos/liquid/components';
 import { ref, computed, defineComponent, h } from 'vue';
 import { Search } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';
@@ -76,9 +83,9 @@ const InspCard = defineComponent({
       const nm = nameOf(p);
       const tags = tagsOf(p);
       return h(
-        'div',
-        { class: ['friend-card', { 'has-banner': !!p.banner }], style: { '--card-accent': accent } },
-        [
+        GlassCard,
+        { as: 'div', class: ['friend-card', { 'has-banner': !!p.banner }], style: { '--card-accent': accent } },
+        () => [
           p.banner
             ? h('div', { class: 'fr-banner', style: { backgroundImage: `url(${p.banner})` } })
             : null,

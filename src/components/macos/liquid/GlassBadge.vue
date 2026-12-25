@@ -8,6 +8,7 @@
     <canvas ref="canvas" aria-hidden="true" />
     <span class="caption">{{ text }}</span>
   </span>
+  <component v-else-if="store.theme==='win11'" is="fluent-badge" appearance="tint" shape="rounded">{{text}}</component>
   <span v-else
     ><slot>{{ text }}</slot></span
   >

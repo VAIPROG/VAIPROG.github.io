@@ -21,7 +21,7 @@
               <a
                 v-for="(r, i) in filtered"
                 :key="r.name"
-                :href="r.url"
+                :href="r.url.startsWith('#') ? '/' + r.url : r.url"
                 :target="r.url.startsWith('#') ? '_self' : '_blank'"
                 rel="noopener"
                 class="mac-spot-row"
@@ -204,7 +204,11 @@ const active = ref('');
 function go(url?: string) {
   active.value = url || '';
   if (!url) return;
-  if (url.startsWith('#')) document.querySelector(url)?.scrollIntoView({ behavior: 'smooth' });
+  if (url.startsWith('#')) {
+    const section = document.querySelector(url);
+    if (section) section.scrollIntoView({ behavior: 'smooth' });
+    else location.assign('/' + url);
+  }
   else window.open(url, '_blank', 'noopener');
 }
 function openFirst() {

@@ -10,7 +10,7 @@
 
       <div class="lic-grid">
         <!-- Source code -->
-        <article class="lic-card">
+        <GlassCard class="lic-card">
           <div class="lic-card-top">
             <Code2 :size="20" />
             <div>
@@ -37,10 +37,10 @@
             rel="noopener"
             class="lic-full"
           >{{ tl(T.readFull) }} <ExternalLink :size="14" /></a>
-        </article>
+        </GlassCard>
 
         <!-- Content -->
-        <article class="lic-card">
+        <GlassCard class="lic-card">
           <div class="lic-card-top">
             <PenLine :size="20" />
             <div>
@@ -60,7 +60,7 @@
               <ul><li v-for="(x, i) in T.content.deny" :key="i">{{ tl(x) }}</li></ul>
             </div>
           </div>
-        </article>
+        </GlassCard>
       </div>
 
       <footer class="lic-foot">
@@ -74,6 +74,7 @@
 </template>
 
 <script setup lang="ts">
+import { GlassCard } from '../macos/liquid/components';
 import { Code2, PenLine, ExternalLink } from 'lucide-vue-next';
 import { useI18n } from '@/composables/useI18n';
 import type { Localized } from '@/data/types';

@@ -174,3 +174,28 @@ html[data-theme="win11"] .tag {
 html[data-theme="win11"] .sec-header h2,
 html[data-theme="win11"] .proj-name,
 html[data-theme="win11"] h2 { font-family: var(--font-display); font-weight: 600; }
+
+html[data-theme="win11"] .main-page {
+  position: relative;
+  z-index: 1;
+  --bg-card: #202430dc;
+  background: #161922c9;
+}
+html:is([data-theme="win11"], [data-theme="macos26"]) .main-page
+:is(.proj-link, .ach-link, .social-link:not(:has(.social-label)), .ts-toggle, .mob-toggle, .mac-search) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0;
+  line-height: 1;
+  > svg { display: block; margin: 0; flex: none; }
+}
+html[data-theme="win11"] :is(fluent-button, fluent-anchor-button) {
+  min-width: 0;
+  min-inline-size: 0;
+}
+html:is([data-theme="win11"], [data-theme="macos26"]) .main-page :is(.proj-link, .ach-link) {
+  width: 32px;
+  height: 32px;
+}

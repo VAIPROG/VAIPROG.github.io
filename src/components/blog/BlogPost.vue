@@ -1,5 +1,6 @@
 <template>
   <div class="blog-root">
+    <DesktopShell/>
     <nav class="blog-nav">
       <a href="/" class="blog-nav-home"><BrandMark :size="20" /> VAI_PROG</a>
       <span class="blog-nav-tag">{{ t('blog.journal') }}</span>
@@ -7,11 +8,12 @@
       <a href="/blog/" class="blog-nav-link">{{ t('blog.allPosts') }}</a>
       <BlogControls />
     </nav>
-    <div class="blog-progress" :style="{ width: progress + '%' }"></div>
+    <component is="fluent-progress-bar" v-if="store.theme==='win11'" class="blog-progress" :value="progress" max="100" aria-label="Reading progress"/>
+    <div v-else class="blog-progress" :style="{ width: progress + '%' }"></div>
 
     <div class="blog-page">
       <article class="blog-wrap narrow">
-        <header class="blog-post-head">
+        <GlassCard as="header" class="blog-post-head">
           <div class="blog-post-meta">
             <span>{{ fmtDate(active.date, active.lang) }}</span>
             <span class="dot">·</span>
@@ -27,20 +29,22 @@
               <a v-for="tag in active.tags" :key="tag" class="blog-tag" :href="`/blog/?tag=${tag}`">#{{ tag }}</a>
             </div>
             <div v-if="available.length > 1" class="blog-langs" :title="'Read in another language'">
-              <button
+              <GlassButton
                 v-for="l in available"
+                :aria-pressed="l.lang === active.lang"
+                :tint="l.lang===active.lang?'#146cd9':undefined"
                 :key="l.lang"
                 :class="['blog-lang', { active: l.lang === active.lang }]"
                 @click="setLocale(l.lang)"
-              >{{ l.lang.toUpperCase() }}</button>
+              >{{ l.lang.toUpperCase() }}</GlassButton>
             </div>
           </div>
-        </header>
+        </GlassCard>
 
         <div class="blog-prose" v-html="html"></div>
 
         <footer class="blog-post-foot">
-          <a href="/blog/" class="blog-back">← {{ t('blog.allPosts') }}</a>
+          <GlassButton as="a" href="/blog/" class="blog-back">← {{ t('blog.allPosts') }}</GlassButton>
           <span class="blog-sign">— {{ active.author }}</span>
         </footer>
       </article>
@@ -54,6 +58,10 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { createPinia, setActivePinia } from 'pinia';
 setActivePinia(createPinia());
+import DesktopShell from '../ui/DesktopShell.vue';
+import {GlassButton,GlassCard} from '../macos/liquid/components';
+import {usePreferencesStore} from '@/stores/preferences';
+const store=usePreferencesStore();
 import { marked } from 'marked';
 import { useI18n } from '@/composables/useI18n';
 import BlogControls from './BlogControls.vue';

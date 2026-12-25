@@ -125,6 +125,7 @@ export type GlassLayerProps = {
    * while pressed) or `merged` (one body). Changing it animates the split or the merge. Default `none`.
    */
   droplet?: GlassDroplet
+  readDroplet?: () => GlassDroplet
   /** Clear glass: how much of the tint covers the backdrop (0 = invisible, 1 = solid; default 0.6). With neither this nor `blur`, glass over text covers as much as GlassCard does, so that its own label reads. */
   tint?: number
   /** Clear glass: frost the backdrop with a blur of this many px, like CSS `blur()` (default 0: sharp). */
@@ -310,6 +311,7 @@ ${TEMPO_CSS}
 export function mountLayer(canvas: HTMLCanvasElement, {
   material = 'clear',
   droplet = 'none',
+  readDroplet,
   tint: ownTint,
   blur: ownBlur,
   backdrop,
@@ -342,7 +344,7 @@ export function mountLayer(canvas: HTMLCanvasElement, {
   const blur = ownBlur ?? 0
   // Over text the glass covers more, unless its owner says how much (see OVER_TEXT).
   const covers = !surfaced && ownTint === undefined && ownBlur === undefined && optics?.dark?.tint === undefined
-  const dropletRef = {current:droplet}
+  const dropletRef = { get current(){return readDroplet?.() ?? droplet} }
   const tuneRef = {current:{ tint, blur, covers, optics, restHeight, surfaced, surfacedDark, floating, amount, dye, adaptive, squircle }}
   const pulseHoldRef = {current:pulseHold}
   const pokeRef: {current:(()=>void)|null} = {current:null}

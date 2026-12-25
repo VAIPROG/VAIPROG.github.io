@@ -7,7 +7,10 @@
       </header>
 
       <!-- Search -->
-      <div class="c-search">
+      <GlassSearch v-if="store.theme==='macos26'||store.theme==='win11'" v-model="q"
+        :placeholder="t('communities.search')" :items="filtered.map(x=>({label:nameOf(x)}))"
+        :tags="filtered.flatMap(tagsOf)" />
+      <div v-else class="c-search">
         <Search :size="16" class="c-search-ico" />
         <input
           v-model="q"
@@ -92,6 +95,9 @@
 </template>
 
 <script setup lang="ts">
+import {usePreferencesStore} from '@/stores/preferences';
+import GlassSearch from '../ui/GlassSearch.vue';
+const store=usePreferencesStore();
 import { GlassButton, GlassCard } from '@/components/macos/liquid/components';
 import { ref, computed } from 'vue';
 import { MessageSquarePlus, Search, Users } from 'lucide-vue-next';

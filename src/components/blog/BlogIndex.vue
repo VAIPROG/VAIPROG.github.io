@@ -1,5 +1,6 @@
 <template>
   <div class="blog-root">
+    <DesktopShell/>
     <nav class="blog-nav">
       <a href="/" class="blog-nav-home"><BrandMark :size="20" /> VAI_PROG</a>
       <span class="blog-nav-tag">{{ t('blog.journal') }}</span>
@@ -15,36 +16,41 @@
           <p>{{ t('blog.subtitle') }}</p>
 
           <!-- search + tag filter -->
-          <div class="blog-search">
+          <GlassSearch v-if="store.theme==='macos26'||store.theme==='win11'" v-model="query" :placeholder="t('blog.search')"
+            :items="filtered.map(post=>({label:post.title,href:'/blog/'+post.slug+'/'}))" :tags="allTags"
+            :has-filter="!!activeTag" @tag="activeTag=$event" @reset="activeTag=''"/>
+          <div v-else class="blog-search">
             <span class="blog-search-ico">⌕</span>
             <input v-model="query" type="text" :placeholder="t('blog.search')" />
             <button v-if="query || activeTag" class="blog-search-clear" @click="query = ''; activeTag = ''">✕</button>
           </div>
           <div v-if="allTags.length" class="blog-tagbar">
-            <button :class="['blog-tagchip', { active: !activeTag }]" @click="activeTag = ''">{{ t('blog.allTags') }}</button>
-            <button
+            <GlassButton :aria-pressed="!activeTag" :tint="!activeTag?'#146cd9':undefined" :class="['blog-tagchip', { active: !activeTag }]" @click="activeTag = ''">{{ t('blog.allTags') }}</GlassButton>
+            <GlassButton
               v-for="tag in allTags"
+              :aria-pressed="activeTag === tag"
+              :tint="activeTag===tag?'#146cd9':undefined"
               :key="tag"
               :class="['blog-tagchip', { active: activeTag === tag }]"
               @click="activeTag = activeTag === tag ? '' : tag"
-            >#{{ tag }}</button>
+            >#{{ tag }}</GlassButton>
           </div>
           <hr class="blog-rule" />
         </header>
 
         <!-- featured (only when browsing, not searching) -->
-        <a v-if="featured" class="blog-featured" :href="`/blog/${featured.slug}/`">
-          <span class="feat-label">{{ t('blog.latest') }}</span>
+        <GlassCard as="a" v-if="featured" class="blog-featured" :href="`/blog/${featured.slug}/`">
+          <GlassBadge class="feat-label" :text="t('blog.latest')" color="#345fbf"/>
           <h2>{{ featured.title }}</h2>
           <p class="feat-desc">{{ featured.description }}</p>
           <div class="blog-entry-meta" style="text-align:left;margin-bottom:1rem">
             {{ fmtDate(featured.date, featured.lang) }} <span class="dot">·</span> {{ featured.readMin }} {{ t('blog.min') }} {{ t('blog.read') }}
           </div>
           <span class="blog-read">{{ t('blog.readPost') }} →</span>
-        </a>
+        </GlassCard>
 
         <div v-if="list.length" class="blog-list">
-          <a v-for="(post, i) in list" :key="post.slug" class="blog-entry" :href="`/blog/${post.slug}/`">
+          <GlassCard as="a" v-for="(post, i) in list" :key="post.slug" class="blog-entry" :href="`/blog/${post.slug}/`">
             <span class="blog-entry-num">{{ String(i + 1).padStart(2, '0') }}</span>
             <div class="blog-entry-main">
               <div class="blog-entry-title">{{ post.title }}</div>
@@ -57,7 +63,7 @@
               {{ fmtDate(post.date, post.lang) }}<br />
               {{ post.readMin }} {{ t('blog.min') }} · {{ post.lang.toUpperCase() }}
             </div>
-          </a>
+          </GlassCard>
         </div>
 
         <div v-if="!featured && list.length === 0" class="blog-empty">
@@ -74,6 +80,12 @@
 import { ref, computed, onMounted } from 'vue';
 import { createPinia, setActivePinia } from 'pinia';
 setActivePinia(createPinia());
+import GlassSearch from '../ui/GlassSearch.vue';
+import GlassBadge from '../macos/liquid/GlassBadge.vue';
+import DesktopShell from '../ui/DesktopShell.vue';
+import {GlassButton,GlassCard} from '../macos/liquid/components';
+import {usePreferencesStore} from '@/stores/preferences';
+const store=usePreferencesStore();
 import { useI18n } from '@/composables/useI18n';
 import BlogControls from './BlogControls.vue';
 import BlogFooter from './BlogFooter.vue';

@@ -1,7 +1,9 @@
 <template>
   <div class="blog-controls">
     <!-- language -->
-    <div class="lang">
+    <GlassMenu v-if="store.theme==='macos26'" :label="locale==='ru'?'Язык':locale==='zh'?'语言':'Language'"
+      :current="locale" :items="availableLocales.map(l=>({value:l.code,name:l.name}))" @select="setLocale">{{locale.toUpperCase()}}</GlassMenu>
+    <div v-else class="lang">
       <button class="lang-btn" @click="langOpen = !langOpen">{{ locale.toUpperCase() }}</button>
       <Transition name="lang-drop">
         <div v-if="langOpen" class="lang-menu">
@@ -24,6 +26,7 @@
 import { ref, computed } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import { usePreferencesStore } from '@/stores/preferences';
+import GlassMenu from '../macos/liquid/GlassMenu.vue';
 import ThemeSwitcher from '../theme/ThemeSwitcher.vue';
 import ModeToggle from '../modern/ModeToggle.vue';
 

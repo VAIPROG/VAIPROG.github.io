@@ -1,5 +1,6 @@
 <template>
   <div class="lic-root">
+    <DesktopShell/>
     <nav class="blog-nav">
       <a href="/" class="blog-nav-home"><BrandMark :size="20" /> VAI_PROG</a>
       <span class="blog-nav-tag">{{ t('nav.license') }}</span>
@@ -11,6 +12,7 @@
 </template>
 
 <script setup lang="ts">
+import DesktopShell from './ui/DesktopShell.vue';
 import { createPinia, setActivePinia } from 'pinia';
 setActivePinia(createPinia());
 import { useI18n } from '@/composables/useI18n';
