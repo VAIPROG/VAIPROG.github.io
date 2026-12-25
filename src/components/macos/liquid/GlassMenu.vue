@@ -57,7 +57,7 @@ const props = defineProps<{
   current: string;
   items: { value: string; name: string; color?: string }[];
 }>();
-const emit = defineEmits<{ select: [value: string] }>();
+const emit = defineEmits<{ select: [value: string, origin?: HTMLButtonElement] }>();
 const id = useId();
 const root = ref<HTMLElement>(),
   trigger = ref<HTMLButtonElement>(),
@@ -104,7 +104,7 @@ function close(restore = false) {
 }
 function pick(value: string) {
   close(true);
-  emit('select', value);
+  emit('select', value, trigger.value);
 }
 function move(event: KeyboardEvent) {
   const list = choices(),

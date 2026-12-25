@@ -1,5 +1,5 @@
-// Sweep is reserved for the two large jumps out of the hero. The target
-// already exists, so it can be revealed within the same view transition.
+import { nextTick } from 'vue';
+
 type Kit = typeof import('./glass-sweep');
 let kit: Promise<Kit | null> | undefined;
 let pending = false;
@@ -56,18 +56,38 @@ export async function sectionSweep(event: MouseEvent) {
   if (!target) return;
   event.preventDefault();
   if (pending) return;
+  void runSweep(link, () => {
+    if (!target.isConnected) return;
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    target.scrollIntoView({ behavior: 'instant' });
+    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+}
+
+// Invalidate delayed transitions so the last language selection always wins.
+let revision = 0;
+export function languageSweep(origin: HTMLElement | undefined, apply: () => void) {
+  const request = ++revision;
+  if (!origin || !allowed() || pending) {
+    apply();
+    return;
+  }
+  void runSweep(origin, () => {
+    if (request === revision) apply();
+  });
+}
+
+async function runSweep(origin: HTMLElement, apply: () => void) {
   pending = true;
-  const rect = link.getBoundingClientRect();
+  const rect = origin.getBoundingClientRect();
   let done = false;
   function change() {
     if (done) return;
     done = true;
     pending = false;
-    if (!target?.isConnected || !(link instanceof HTMLAnchorElement)) return;
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    target.scrollIntoView({ behavior: 'instant' });
-    if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
-    target.focus({ preventScroll: true });
+    apply();
+    return nextTick();
   }
   prepareSweep();
   const api = await Promise.race([kit, new Promise<null>((resolve) => setTimeout(() => resolve(null), 100))]);
@@ -76,7 +96,7 @@ export async function sectionSweep(event: MouseEvent) {
       api &&
       allowed() &&
       api.sweepPage({
-        ...api.sweepFrom(link, 'center'),
+        ...api.sweepFrom(origin, 'center'),
         work: Promise.resolve(),
         change,
         colors: ['#4338ca', '#376bff', '#60cdff', '#c7faff'],

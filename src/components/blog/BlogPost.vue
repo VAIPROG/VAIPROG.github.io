@@ -35,7 +35,7 @@
                 :tint="l.lang===active.lang?'#146cd9':undefined"
                 :key="l.lang"
                 :class="['blog-lang', { active: l.lang === active.lang }]"
-                @click="setLocale(l.lang)"
+                @click="setLocale(l.lang, $event.currentTarget)"
               >{{ l.lang.toUpperCase() }}</GlassButton>
             </div>
           </div>

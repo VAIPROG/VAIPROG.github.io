@@ -25,7 +25,7 @@
         <!-- Lang -->
         <GlassMenu v-if="store.theme==='macos26'" :label="locale==='ru'?'Язык':locale==='zh'?'语言':'Language'"
           :current="locale" :items="availableLocales.map(l=>({value:l.code,name:l.name}))"
-          @select="chooseLocale">{{ locale.toUpperCase() }}</GlassMenu>
+          @select="setLocale">{{ locale.toUpperCase() }}</GlassMenu>
         <div v-else class="lang">
           <button class="lang-btn" @click="langOpen = !langOpen">
             {{ locale.toUpperCase() }}
@@ -79,8 +79,6 @@ import { usePreferencesStore } from '@/stores/preferences';
 import { useI18n } from '@/composables/useI18n';
 import GlassTabs from '../macos/liquid/GlassTabs.vue';
 import GlassMenu from '../macos/liquid/GlassMenu.vue';
-import type {Locale} from '@/composables/useI18n';
-function chooseLocale(value:string){setLocale(value as Locale)}
 import ThemeSwitcher from '../theme/ThemeSwitcher.vue';
 import ModeToggle from '../modern/ModeToggle.vue';
 import BrandMark from './BrandMark.vue';

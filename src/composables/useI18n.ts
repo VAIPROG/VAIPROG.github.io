@@ -1,3 +1,4 @@
+import { languageSweep } from '@/components/macos/liquid/sectionSweep';
 import { computed } from 'vue';
 import { usePreferencesStore } from '@/stores/preferences';
 import { ru } from '@/i18n/translations/ru/index';
@@ -59,8 +60,10 @@ export function useI18n() {
     { code: 'zh', name: '中文', flag: '🇨🇳' },
   ];
 
-  function setLocale(newLocale: Locale) {
-    store.setLocale(newLocale);
+  function setLocale(newLocale: string, origin?: EventTarget | null) {
+    if (!availableLocales.some(item => item.code === newLocale)) return;
+    const button = origin instanceof HTMLElement ? origin : undefined;
+    languageSweep(newLocale === store.locale ? undefined : button, () => store.setLocale(newLocale));
   }
 
   return {
