@@ -1,69 +1,69 @@
 {
-  "generatedAt": "2026-12-24T22:27:25.788Z",
+  "generatedAt": "2026-12-25T04:28:51.574Z",
   "user": {
     "repos": 43,
     "publicRepos": 43,
-    "stars": 499,
+    "stars": 501,
     "forks": 35,
     "followers": 58,
     "following": 18
   },
-  "linesOfCode": 582818,
+  "linesOfCode": 598661,
   "languages": [
     {
       "name": "Rust",
       "bytes": 7811198,
       "lines": 229741,
-      "percent": 39.2,
+      "percent": 38.2,
       "color": "#dea584"
     },
     {
       "name": "TypeScript",
-      "bytes": 5501345,
-      "lines": 166707,
-      "percent": 27.6,
+      "bytes": 5988867,
+      "lines": 181481,
+      "percent": 29.3,
       "color": "#3178c6"
     },
     {
       "name": "HTML",
       "bytes": 1756398,
       "lines": 41819,
-      "percent": 8.8,
+      "percent": 8.6,
       "color": "#e34c26"
     },
     {
       "name": "Python",
       "bytes": 1267914,
       "lines": 42264,
-      "percent": 6.4,
+      "percent": 6.2,
       "color": "#3572A5"
     },
     {
       "name": "Vue",
-      "bytes": 890866,
-      "lines": 26202,
+      "bytes": 924107,
+      "lines": 27180,
       "percent": 4.5,
       "color": "#41b883"
     },
     {
       "name": "CSS",
-      "bytes": 730695,
-      "lines": 26096,
-      "percent": 3.7,
+      "bytes": 733073,
+      "lines": 26181,
+      "percent": 3.6,
       "color": "#563d7c"
     },
     {
       "name": "Go",
       "bytes": 559725,
       "lines": 18658,
-      "percent": 2.8,
+      "percent": 2.7,
       "color": "#00ADD8"
     },
     {
       "name": "JavaScript",
-      "bytes": 429844,
-      "lines": 13026,
-      "percent": 2.2,
+      "bytes": 430060,
+      "lines": 13032,
+      "percent": 2.1,
       "color": "#f1e05a"
     },
     {
@@ -84,7 +84,7 @@
   "topRepos": [
     {
       "name": "Any-Tech-ARCHITECT",
-      "stars": 414,
+      "stars": 415,
       "forks": 25,
       "issues": 0,
       "language": "TypeScript",
@@ -142,13 +142,22 @@
   "repos": {
     "any-tech-architect": {
       "name": "Any-Tech-ARCHITECT",
-      "stars": 414,
+      "stars": 415,
       "forks": 25,
       "issues": 0,
       "language": "TypeScript",
       "url": "https://github.com/VAIPROG/Any-Tech-ARCHITECT",
       "description": "Any Tech ARCHITECT modern obfuscation generator for you.",
       "release": "v4.5.2"
+    },
+    "vaiprog.github.io": {
+      "name": "VAIPROG.github.io",
+      "stars": 2,
+      "forks": 0,
+      "issues": 4,
+      "language": "TypeScript",
+      "url": "https://github.com/VAIPROG/VAIPROG.github.io",
+      "description": "Just my portfolio website and smth more) (pwd by RUST & VUE & ASTRO)"
     },
     "aiogram-3-guide": {
       "name": "aiogram-3-guide",
@@ -223,15 +232,6 @@
       "language": "Python",
       "url": "https://github.com/VAIPROG/algo_async_api",
       "description": "ALGO API | Код написанный на Языке Python который позволяет взаимодействовать с платформой learn.algoritmika.org"
-    },
-    "vaiprog.github.io": {
-      "name": "VAIPROG.github.io",
-      "stars": 1,
-      "forks": 0,
-      "issues": 4,
-      "language": "Vue",
-      "url": "https://github.com/VAIPROG/VAIPROG.github.io",
-      "description": "Just my portfolio website and smth more) (pwd by RUST & VUE & ASTRO)"
     },
     "vaiprog": {
       "name": "VAIPROG",
