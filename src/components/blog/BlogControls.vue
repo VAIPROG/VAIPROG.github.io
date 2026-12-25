@@ -19,10 +19,12 @@
 
     <ModeToggle v-if="hasMode" />
     <ThemeSwitcher />
+    <MobileSections v-if="store.theme==='macos26'" class="blog-sections"/>
   </div>
 </template>
 
 <script setup lang="ts">
+import MobileSections from '../ui/MobileSections.vue';
 import { ref, computed } from 'vue';
 import { useI18n } from '@/composables/useI18n';
 import { usePreferencesStore } from '@/stores/preferences';
@@ -67,4 +69,6 @@ const hasMode = computed(() => ['modern', 'win95', 'macclassic', 'classic'].incl
 .lang-opt.active { color: var(--primary); background: var(--primary-muted); }
 .lang-drop-enter-active, .lang-drop-leave-active { transition: all 0.2s ease; }
 .lang-drop-enter-from, .lang-drop-leave-to { opacity: 0; transform: translateY(-4px); }
+@media(min-width:769px){.blog-sections{display:none}}
+@media(max-width:480px){.blog-controls{gap:5px}}
 </style>

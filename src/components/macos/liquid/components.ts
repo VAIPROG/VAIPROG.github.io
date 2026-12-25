@@ -20,6 +20,10 @@ function glassComponent(card: boolean) {
           const reduced = matchMedia(
             '(prefers-reduced-transparency: reduce), (prefers-reduced-motion: reduce), (forced-colors: active)',
           );
+          // Keep document glass composited by the browser on phones. Offscreen
+          // canvas snapshots can lag a fast scroll or a translated title reflow.
+          const phoneArticle = !!canvas.closest('.blog-root');
+          const compact = matchMedia('(max-width: 768px), (pointer: coarse)');
           let visible = false,
             generation = 0;
           let stop: (() => void) | undefined;
@@ -27,7 +31,7 @@ function glassComponent(card: boolean) {
             const token = ++generation;
             stop?.();
             stop = undefined;
-            if (!visible || reduced.matches || !canvas) return;
+            if (!visible || reduced.matches || (phoneArticle && compact.matches) || !canvas) return;
             const kit = await import('./layer');
             if (token !== generation || !canvas.isConnected) return;
             if (!document.getElementById('liquid-glass-styles')) {
@@ -52,15 +56,19 @@ function glassComponent(card: boolean) {
             );
           }
           const io = new IntersectionObserver(
-            ([entry]) => {
+            (entries) => {
+              const entry = entries[entries.length - 1];
+              if (visible === entry.isIntersecting) return;
               visible = entry.isIntersecting;
               void update();
             },
-            { rootMargin: '48px' },
+            { rootMargin: '160px 48px' },
           );
           io.observe(canvas.parentElement!);
+          if (phoneArticle) compact.addEventListener('change', update);
           reduced.addEventListener('change', update);
           cleanup(() => {
+            if (phoneArticle) compact.removeEventListener('change', update);
             generation++;
             io.disconnect();
             reduced.removeEventListener('change', update);

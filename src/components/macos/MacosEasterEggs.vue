@@ -73,7 +73,7 @@
       </Transition>
 
       <!-- Dock -->
-      <div v-glass="'dock'" class="mac-dock">
+      <div v-glass="'dock'" ref="dockEl" class="mac-dock">
         <button
           v-for="d in dock"
           :key="d.name"
@@ -115,6 +115,34 @@ import { usePreferencesStore } from '@/stores/preferences';
 
 const store = usePreferencesStore();
 const isMac = computed(() => store.theme === 'macos26');
+
+const dockEl = ref<HTMLElement>();
+// Chrome can resize the visible viewport independently of the fixed layout viewport.
+watch(dockEl, (el, _, cleanup) => {
+  const vv = window.visualViewport;
+  if (!el || !vv) return;
+  let frame = 0;
+  function measure() {
+    frame = 0;
+    if (!el || !vv) return;
+    const covered = Math.abs(vv.scale - 1) < 0.01
+      ? Math.max(0, document.documentElement.clientHeight - vv.height - vv.offsetTop)
+      : 0;
+    el.style.setProperty('--covered', Math.ceil(covered) + 'px');
+    el.toggleAttribute('data-keyboard', covered > 140 && !!document.activeElement?.matches('input,textarea,[contenteditable]'));
+  }
+  function request() { if (!frame) frame = requestAnimationFrame(measure); }
+  measure();
+  vv.addEventListener('resize', request);
+  vv.addEventListener('scroll', request);
+  window.addEventListener('resize', request);
+  cleanup(() => {
+    cancelAnimationFrame(frame);
+    vv.removeEventListener('resize', request);
+    vv.removeEventListener('scroll', request);
+    window.removeEventListener('resize', request);
+  });
+}, {flush:'post'});
 
 const spotOpen = ref(false);
 const aboutOpen = ref(false);
@@ -660,5 +688,13 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
   .mac :is(.mac-dock, .mac-spot, .mac-about)::before {
     display: none;
   }
+}
+@media (max-width:768px), (pointer:coarse) {
+  .mac .mac-dock {
+    bottom:calc(12px + max(var(--covered, 0px), env(safe-area-inset-bottom, 0px), env(safe-area-max-inset-bottom, 0px)));
+    max-width:calc(100vw - 16px);
+  }
+  .mac-dock[data-keyboard] {visibility:hidden}
+  .mac-dock-item::after {display:none}
 }
 </style>

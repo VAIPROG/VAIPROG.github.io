@@ -11,7 +11,7 @@
       </a>
 
       <!-- Desktop links -->
-      <GlassTabs v-if="store.theme==='macos26'" :links="tabLinks"/>
+      <template v-if="store.theme==='macos26'"><GlassTabs v-if="!compact" :links="tabLinks"/></template>
       <div v-else class="nav-links">
         <a v-for="l in links" :key="l.href" :href="l.href" class="nav-link">
           <component :is="l.icon" :size="14" class="nav-link-icon" />
@@ -50,7 +50,8 @@
 
         <time v-if="store.theme==='macos26'" class="mac-time">{{ macTime }}</time>
         <!-- Mobile toggle -->
-        <button class="mob-toggle" @click="mobOpen = !mobOpen">
+        <MobileSections v-if="store.theme==='macos26' && compact"/>
+        <button v-else-if="store.theme!=='macos26'" class="mob-toggle"  @click="mobOpen = !mobOpen">
           <Menu v-if="!mobOpen" :size="20" />
           <X v-else :size="20" />
         </button>
@@ -71,10 +72,9 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onUnmounted } from 'vue';
-import {
-  Search, Menu, X, Home, Code2, Cpu, Wrench, Users, MessageCircle,
-  Globe, Sparkles, BookOpen, FlaskConical, Heart, Trophy
-} from 'lucide-vue-next';
+import { Search, Menu, X } from 'lucide-vue-next';
+import {links} from './siteLinks';
+import MobileSections from './MobileSections.vue';
 import { usePreferencesStore } from '@/stores/preferences';
 import { useI18n } from '@/composables/useI18n';
 import GlassTabs from '../macos/liquid/GlassTabs.vue';
@@ -106,19 +106,11 @@ const langOpen = ref(false);
 const logoClicks = ref(0);
 const isMikuActive = ref(false);
 
-const links = [
-  { key: 'nav.about', href: '#about', icon: Home },
-  { key: 'nav.skills', href: '#skills', icon: Cpu },
-  { key: 'nav.achievements', href: '#achievements', icon: Trophy },
-  { key: 'nav.hiring', href: '#hiring', icon: Sparkles },
-  { key: 'nav.projects', href: '#projects', icon: Code2 },
-  { key: 'nav.labs', href: '#labs', icon: FlaskConical },
-  { key: 'nav.friends', href: '#friends', icon: Users },
-  { key: 'nav.inspirations', href: '#inspirations', icon: Heart },
-  { key: 'nav.communities', href: '#communities', icon: Globe },
-  { key: 'nav.contact', href: '#contact', icon: MessageCircle },
-  { key: 'nav.blog', href: '/blog/', icon: BookOpen },
-];
+const phone = matchMedia('(max-width: 768px)');
+const compact = ref(phone.matches);
+function syncPhone(){ compact.value=phone.matches; mobOpen.value=false }
+onMounted(()=>phone.addEventListener('change',syncPhone));
+onUnmounted(()=>phone.removeEventListener('change',syncPhone));
 
 const tabLinks = computed(() => [
   {href:'#hero', name:locale.value==='ru'?'Главная':locale.value==='zh'?'首页':'Home'},
@@ -584,7 +576,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll));
 [data-theme="macos26"] .nav-right,[data-theme="macos26"] .nav-logo{flex-shrink:0}
 [data-theme="macos26"] .mob-toggle{display:none}
 @media(max-width:768px){
-  [data-theme="macos26"] .nav-inner{height:auto;flex-wrap:wrap;gap:6px;padding:6px 0}
+  [data-theme="macos26"] .nav-inner{height:52px;flex-wrap:nowrap;gap:4px;padding:0}
   [data-theme="macos26"] .nav-right{gap:5px}
 }
 </style>

@@ -55,7 +55,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue';
 import { createPinia, setActivePinia } from 'pinia';
 setActivePinia(createPinia());
 import DesktopShell from '../ui/DesktopShell.vue';
@@ -93,6 +93,12 @@ function fmtDate(iso: string, lang: string) {
   return new Date(iso).toLocaleDateString(loc, { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
+watch(active, () => {
+  onScroll();
+  document.querySelectorAll('.blog-post-head[data-glass-host], .blog-post-head [data-glass-host]').forEach(el => {
+    el.dispatchEvent(new Event('glass-measure'));
+  });
+}, {flush:'post'});
 onMounted(() => { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); });
 onUnmounted(() => window.removeEventListener('scroll', onScroll));
 </script>

@@ -232,6 +232,19 @@ html[data-theme="macos26"] .main-page [data-glass-host="button"][data-glass-read
 html[data-theme="macos26"] .nav {padding:0 16px}
 html[data-theme="macos26"] .main-page section {scroll-margin-top:55px}
 @media(max-width:768px){
-  html[data-theme="macos26"] .main-page section{scroll-margin-top:92px}
-  html[data-theme="macos26"] .main-page .hero{padding-top:108px}
+  html[data-theme="macos26"] .main-page section{scroll-margin-top:56px}
+  html[data-theme="macos26"] .main-page .hero{padding-top:76px}
+}
+
+@media(max-width:768px){
+  html[data-theme="macos26"] {
+    .main-page > .nav {padding:0 12px; animation:none;opacity:1;transform:none}
+    .main-page .nav-inner {height:52px;flex-wrap:nowrap}
+    .nav-right .glass-menu > button {width:34px;height:34px}
+    .glass-menu .glass-options [role="menu"] {max-height:calc(100dvh - 158px - env(safe-area-inset-bottom,0px));overscroll-behavior:contain}
+    .glass-menu .glass-options [data-glass-item] {min-height:40px}
+    body {padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))}
+    .main-page .nav:has(.glass-menu [aria-expanded=true]), .blog-nav:has(.glass-menu [aria-expanded=true]) {z-index:1250}
+    @media(max-width:355px) { .nav-logo .logo-text {font-size:12px} }
+  }
 }

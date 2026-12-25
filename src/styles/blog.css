@@ -486,3 +486,59 @@ html[data-theme="win11"] {
   .blog-tagchip.active, .blog-lang.active { color: #101622; }
   fluent-progress-bar.blog-progress { width: 100%; background: transparent; }
 }
+
+html[data-theme="macos26"] .blog-root {
+  .blog-tagbar {
+    overflow-y:hidden;
+    scrollbar-width:none;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;
+    padding-block:8px;
+    mask-image:linear-gradient(90deg,#000 calc(100% - 18px),transparent);
+  }
+  .blog-tagbar::after {content:'';flex:none;width:12px}
+  .blog-tagbar::-webkit-scrollbar {display:none}
+  .blog-tagchip {scroll-snap-align:start}
+  :is(.blog-post-head,.blog-featured,.blog-entry,.blog-lang,.blog-tagchip) {
+    position:relative;
+    isolation:isolate;
+    overflow:clip;
+  }
+  @media(max-width:768px),(pointer:coarse) {
+    .blog-page {padding-inline:12px;box-sizing:border-box;width:100%}
+    :is(.blog-wrap,.blog-post-head,.blog-masthead,.blog-featured,.blog-prose,.blog-entry) {
+      min-width:0;max-width:100%;box-sizing:border-box;
+    }
+    .blog-wrap {width:min(100%,940px)}
+    .blog-wrap.narrow {width:min(100%,810px)}
+    :is(.blog-post-head,.blog-featured,.blog-entry,.blog-masthead) {
+      background:linear-gradient(145deg,#ffffff1c,transparent 48%),#111931bc;
+      backdrop-filter:blur(14px) saturate(145%);
+      transition:none;
+      transform:none;
+    }
+    .blog-featured:hover {transform:none}
+    :is(.blog-tagchip,.blog-lang,.blog-back) {
+      background:linear-gradient(#ffffff20,#ffffff0c),#222b48ac;
+      border:1px solid #ffffff35;
+      box-shadow:inset 0 1px 1px #ffffff2b,0 2px 5px #0002;
+      transition:background-color .15s;
+    }
+    :is(.blog-tagchip,.blog-lang).active {background-color:#155cbf}
+    .blog-langs {gap:6px}
+    .blog-lang {min-width:44px;min-height:36px}
+    .blog-post-head,.blog-post-meta,.blog-post-tags,.blog-langs {overflow-anchor:none}
+    .blog-post-tags {flex-wrap:wrap}
+    .blog-entry-tags {max-width:100%}
+    .blog-prose pre {max-width:100%;overflow:auto}
+    .blog-nav-home {white-space:nowrap}
+    @media(max-width:440px) {
+      .blog-nav-tag {display:none}
+      .blog-nav-link {font-size:11px;text-transform:none}
+      .blog-nav-home {font-size:14px;gap:5px}
+      .blog-nav {gap:4px}
+      .blog-masthead .search-line input {font-size:14px}
+    }
+    @media(max-width:350px) { .blog-nav-home {font-size:0} }
+  }
+}

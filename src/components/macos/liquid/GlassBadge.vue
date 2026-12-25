@@ -31,7 +31,8 @@ watch(
       return;
     let stop: (() => void) | undefined,
       generation = 0;
-    const observer = new IntersectionObserver(async ([entry]) => {
+    const observer = new IntersectionObserver(async (entries) => {
+      const entry = entries[entries.length - 1];
       const nonce = ++generation;
       stop?.();
       stop = undefined;
