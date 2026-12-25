@@ -45,7 +45,7 @@
 
         <footer class="blog-post-foot">
           <GlassButton as="a" href="/blog/" class="blog-back">← {{ t('blog.allPosts') }}</GlassButton>
-          <span class="blog-sign">— {{ active.author }}</span>
+          <span class="blog-sign">{{ active.author }}</span>
         </footer>
       </article>
     </div>

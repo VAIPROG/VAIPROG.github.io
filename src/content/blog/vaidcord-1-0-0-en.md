@@ -45,6 +45,24 @@ The context manager starts a separate MockCord process and stops it when the blo
 
 Old state exports don’t migrate automatically. If you have custom server subclasses or fixtures for invites and templates, identify the data each test needs and recreate it during setup. Here’s my [Python migration table](https://github.com/VAIPROG/vaidcord/blob/2020b7f97b2512c7e615483a3c876b33d168af91/vaidcord-py/docs/MOCK.md).
 
+## What if you just type !echo?
+
+There’s a small detail in the echo bot that’s easy to miss. Leave the message blank and the bot shows you how to use the command. I like starting a migration with a pair of tests like this. First check the usual reply, then take one word out of the request.
+
+In [the example](https://github.com/VAIPROG/vaidcord/blob/2020b7f97b2512c7e615483a3c876b33d168af91/vaidcord-py/examples/Your_First_ECHO_bot.py), add a second call after the first `api.ask` inside the `async with MockCord(...)` block.
+
+~~~python
+await api.ask(
+    "!echo",
+    dispatcher=app,
+    expected="Try !echo hello",
+)
+~~~
+
+Suppose I accidentally remove the hint during a refactor. The first test still gets its `hello`. The second catches what changed for someone trying the command for the first time.
+
+For a bigger bot, I’d pick one command and write down the expected replies to two different inputs before moving the rest of the server setup.
+
 ## Why four languages at once?
 
 I want the same scenario to work in Python, Rust, Go and TypeScript. Take a service status message. The bot posts it, edits it, reads it back and pins it. A status change should leave one up-to-date message in the channel. You can compare [all four examples](https://github.com/VAIPROG/vaidcord/blob/2020b7f97b2512c7e615483a3c876b33d168af91/docs/examples.md#update-a-status-message).

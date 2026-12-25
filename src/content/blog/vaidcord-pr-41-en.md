@@ -22,6 +22,21 @@ VAIDCORD is my set of libraries for Discord bots. This branch adds TypeScript on
 
 Switching users in the browser makes permissions easy to test. In [Mod Desk](https://github.com/VAIPROG/vaidcord/blob/2020b7f97b2512c7e615483a3c876b33d168af91/docs/examples.md#mod-desk), I send `!report spam` to open case 1. As a guest I try `!close 1` and get `Staff only`. As a moderator I should be able to close the case exactly once.
 
+## Who answered !party?
+
+In [another test](https://github.com/VAIPROG/vaidcord/blob/2020b7f97b2512c7e615483a3c876b33d168af91/vaidcord-py/examples/Two_Bots_One_Room.py), Orbit hosts a game night and Tempo handles the music. A user types `!party` in `game-night`. Orbit says “Two spots left” and Tempo replies “Playlist ready”.
+
+Three messages in the channel, both replies present. That sounds like a passing test. But what if Orbit sent both? You’d spot the wrong avatar in the chat. A message count would miss it.
+
+I ask each bot to find its own reply and check the author ID against the bot’s ID.
+
+~~~python
+reply = await bot.wait_for_reply(prompt, timeout_ms=0)
+assert reply["author"]["id"] == str(bot.bot_id)
+~~~
+
+Try replacing `await bot.send_message` with `await host.send_message` in the example. The host now speaks for both bots. The test should fail on Tempo’s turn even though you can still read both replies. Little experiments like this are why I like having a local chat.
+
 ## What the simulator can tell me
 
 Suppose two bots join separate voice channels. MockCord routes PCM frames by channel, so I can check that audio doesn’t leak between them. It doesn’t simulate Discord’s UDP transport or DAVE encryption. I still need Discord to test a real call.

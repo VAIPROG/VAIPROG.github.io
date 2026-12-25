@@ -22,6 +22,21 @@ VAIDCORD 是我为 Discord 机器人开发的一组库。除了 Python、Rust �
 
 在浏览器里切换用户，就能检查命令权限。比如在 [Mod Desk](https://github.com/VAIPROG/vaidcord/blob/2020b7f97b2512c7e615483a3c876b33d168af91/docs/examples.md#mod-desk) 里，我发送 `!report spam` 创建一号工单。用访客身份执行 `!close 1`，机器人会回复 `Staff only`。换成管理员后，同一条命令应该只能成功一次。
 
+## 谁回复了 !party？
+
+在[另一个测试](https://github.com/VAIPROG/vaidcord/blob/2020b7f97b2512c7e615483a3c876b33d168af91/vaidcord-py/examples/Two_Bots_One_Room.py)中，Orbit 负责组织游戏，Tempo 负责音乐。用户在 `game-night` 频道里输入 `!party`。Orbit 说还剩两个位置，Tempo 说歌单准备好了。
+
+频道里有三条消息，两条回复的内容都对。可是，如果两条都是 Orbit 发的呢？在聊天界面里看头像就能发现问题，只检查消息数量却会漏掉它。
+
+所以我让每个机器人找到自己对这条命令的回复，再核对作者 ID。
+
+~~~python
+reply = await bot.wait_for_reply(prompt, timeout_ms=0)
+assert reply["author"]["id"] == str(bot.bot_id)
+~~~
+
+试着把示例里的 `await bot.send_message` 换成 `await host.send_message`。现在主持人替两个机器人发言。虽然两条回复都看得见，轮到 Tempo 时测试应该会失败。我喜欢本地聊天室，就是因为能随手做这样的小实验。
+
 ## 本地测试的边界
 
 两个机器人加入不同语音频道时，MockCord 会按频道分发 PCM 音频帧。我可以检查一个频道的声音会不会传到另一个频道。不过它没有模拟 Discord 的 UDP 传输和 DAVE 加密。要验证真实通话，仍然需要连接 Discord。
