@@ -542,3 +542,20 @@ html[data-theme="macos26"] .blog-root {
     @media(max-width:350px) { .blog-nav-home {font-size:0} }
   }
 }
+
+.blog-nav .blog-all {
+  display:inline-flex; align-items:center; justify-content:center; white-space:nowrap;
+  min-height:32px; padding:5px 12px; border-radius:var(--radius-md);
+  background:var(--bg-card); border:1px solid var(--border);
+  transition:scale .16s, background-color .16s, filter .16s;
+}
+.blog-nav .blog-all:active {filter:brightness(1.25)}
+html[data-theme="macos26"] .blog-nav .blog-all {
+  border-radius:99px; border-color:#ffffff40; background:#ffffff1c;
+  box-shadow:inset 0 1px 1px #fff3; text-transform:none;
+  font:500 13px/18px var(--font-body);letter-spacing:0;
+}
+html[data-theme="macos26"] .blog-nav .blog-all:hover {background-color:#ffffff30;color:white}
+@media(max-width:400px){
+  html[data-theme="macos26"] .blog-nav .blog-all {padding-inline:8px;font-size:12px}
+}

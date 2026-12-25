@@ -374,6 +374,9 @@ button:hover {
   font-size: 14px;
   cursor: pointer;
 }
+.expanded:not(.windows) .choices {
+  background: linear-gradient(#10173138, #101731ac);
+}
 .choices span {
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -382,9 +385,20 @@ button:hover {
 .choices [aria-selected='true'] {
   background: #226cd8;
 }
-.search-surface:focus-within .clip {
-  outline: 2px solid #8fcbff;
-  outline-offset: -2px;
+.search-space:not(.windows) .search-line:focus-within > svg {
+  color: #8fcbff;
+}
+.search-space:not(.windows) .search-line input:focus {
+  caret-color: #8fcbff;
+  outline: none;
+}
+@media (pointer: fine), (forced-colors: active) {
+  .search-space:not(.windows) .search-line input:focus-visible {
+    box-shadow: 0 2px #8fcbff;
+  }
+}
+@media (forced-colors: active) {
+  .search-space:not(.windows) .search-line input:focus-visible {outline: 1px solid Highlight}
 }
 .windows {
   --line: 32px;

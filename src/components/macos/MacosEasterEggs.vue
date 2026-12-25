@@ -2,9 +2,9 @@
   <Teleport to="body">
     <div v-if="isMac" class="mac">
       <!-- Spotlight -->
-      <Transition name="mac-fade">
-        <div v-if="spotOpen" class="mac-spot-scrim" @click.self="spotOpen = false">
-          <div v-glass="'spot'" class="mac-spot">
+      <Transition name="spot-glass">
+        <div v-if="spotOpen" class="mac-spot-scrim" :style="{ '--spot-height': spotHeight + 'px', '--spot-top': spotTop + 'px' }" @click.self="spotOpen = false">
+          <div v-glass="'spot'" class="mac-spot" role="dialog" aria-label="Spotlight" @keydown.esc="spotOpen = false">
             <div class="mac-spot-bar">
               <span class="mac-spot-ico"><Search /></span>
               <input
@@ -12,10 +12,14 @@
                 v-model="query"
                 class="mac-spot-input"
                 type="text"
-                placeholder="Spotlight Search"
+                placeholder="Spotlight" aria-label="Spotlight"
+                autocomplete="off" enterkeyhint="go"
+                @keydown.down.prevent="moveResult(1)"
+                @keydown.up.prevent="moveResult(-1)"
                 @keydown.enter="openFirst"
                 @keydown.esc="spotOpen = false"
               />
+              <button type="button" class="spot-close" :aria-label="store.locale === 'ru' ? 'Закрыть' : store.locale === 'zh' ? '关闭' : 'Close'" @click="spotOpen=false"><X :size="16"/></button>
             </div>
             <div v-if="filtered.length" class="mac-spot-results">
               <a
@@ -25,7 +29,7 @@
                 :target="r.url.startsWith('#') ? '_self' : '_blank'"
                 rel="noopener"
                 class="mac-spot-row"
-                :class="{ active: i === 0 }"
+                :class="{ active: i === selected }" @pointerenter="selected=i"
                 @click="spotOpen = false"
               >
                 <span class="mac-spot-tile" :style="{ background: r.color }"
@@ -98,7 +102,7 @@
 </template>
 
 <script setup lang="ts">
-import { Search, FolderOpen, Users, Globe, BookOpen, Mail, Info, Code2 } from 'lucide-vue-next';
+import { Search, X, FolderOpen, Users, Globe, BookOpen, Mail, Info, Code2 } from 'lucide-vue-next';
 import { vGlass } from './glass';
 const icons: Record<string, typeof Search> = {
   Spotlight: Search,
@@ -239,18 +243,41 @@ function go(url?: string) {
   }
   else window.open(url, '_blank', 'noopener');
 }
+const selected = ref(0);
+const spotHeight = ref(window.innerHeight);
+const spotTop = ref(0);
+watch(query, () => { selected.value = 0 });
+function moveResult(delta: number) {
+  const count = filtered.value.length;
+  if (!count) return;
+  selected.value = (selected.value + delta + count) % count;
+  nextTick(() => document.querySelector('.mac-spot-row.active')?.scrollIntoView({block:'nearest',behavior:'instant'}));
+}
 function openFirst() {
-  const first = filtered.value[0];
+  const first = filtered.value[selected.value];
   if (first) {
     go(first.url);
     spotOpen.value = false;
   }
 }
 
-watch(spotOpen, (v) => {
+watch(spotOpen, (v, _, cleanup) => {
   if (v) {
     store.findEasterEgg('spotlight');
-    nextTick(() => spotInput.value?.focus());
+    selected.value = 0;
+    const viewport = window.visualViewport;
+    function adjust() {
+      spotHeight.value = viewport?.height ?? window.innerHeight;
+      spotTop.value = viewport?.offsetTop ?? 0;
+    }
+    adjust();
+    viewport?.addEventListener('resize', adjust);
+    viewport?.addEventListener('scroll', adjust);
+    cleanup(() => {
+      viewport?.removeEventListener('resize', adjust);
+      viewport?.removeEventListener('scroll', adjust);
+    });
+    nextTick(() => spotInput.value?.focus({preventScroll:true}));
   } else query.value = '';
 });
 
@@ -697,4 +724,65 @@ onUnmounted(() => window.removeEventListener('keydown', onKey));
   .mac-dock[data-keyboard] {visibility:hidden}
   .mac-dock-item::after {display:none}
 }
+
+/* Keep the lens clipped by the panel, not by the animated scrim. */
+.mac .mac-spot-scrim {
+  top:var(--spot-top);
+  bottom:auto;
+  height:var(--spot-height);
+  padding:clamp(12px,calc(var(--spot-height) * .16),170px) 12px 14px;
+  background:radial-gradient(ellipse at 50% 30%,#344c8726,#05071b77);
+  overflow:clip;
+}
+.mac .mac-spot {
+  max-height:100%; min-width:0; display:flex; flex-direction:column;
+  transform-origin:50% 30px;
+  background:linear-gradient(125deg,#ffffff24,transparent 40%,#acc6ff13),#111935ac;
+  backdrop-filter:blur(24px) saturate(175%);
+  border:1px solid #ffffff57;
+  box-shadow:inset 0 1px 1px #ffffffba,inset 1px 0 2px #ffffff38,inset 0 -2px 3px #c8deff47,0 22px 60px #0006;
+}
+.mac-spot-bar {flex:none}
+.mac-spot-bar .mac-spot-input {min-width:0;caret-color:#99d4ff}
+.mac-spot-bar .mac-spot-input::placeholder {color:#ffffffb0}
+.mac-spot-ico,.spot-close {display:grid;place-items:center;color:#fff}
+.spot-close {
+  width:28px;height:28px;flex:none;border-radius:50%;cursor:pointer;
+  border:1px solid #ffffff38;background:#ffffff15;box-shadow:inset 0 1px #fff3;
+}
+.spot-close:hover {background:#ffffff30}
+.spot-close:active {scale:.91}
+.mac .mac-spot-results {min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px}
+.mac .mac-spot-row {border-radius:16px;transition:background .14s}
+.mac .mac-spot-row.active {background:linear-gradient(105deg,#317dffad,#7792ef52);box-shadow:inset 0 1px #fff4}
+.mac .mac-spot-row.active :is(small,.mac-spot-kind) {color:#ffffffe0}
+@media(max-width:640px),(max-height:520px) {
+  .mac .mac-spot-scrim {padding-top:clamp(10px,calc(var(--spot-height) * .07),50px)}
+  .mac .mac-spot-bar {padding:13px 14px;gap:9px}
+  .mac .mac-spot-input {font-size:19px}
+  .mac .mac-spot-kind {display:none}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .spot-glass-enter-active {transition:opacity .46s}
+  .spot-glass-enter-active .mac-spot {animation:spot-open .46s both}
+  .spot-glass-enter-active .mac-spot::after {
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(114deg,transparent 32%,#c1e1ff19 42%,#fff5 48%,transparent 60%);
+    animation:spot-light .46s ease-out both;
+  }
+  .spot-glass-enter-active .mac-spot-results {animation:spot-rise .26s .09s both}
+  .spot-glass-leave-active {transition:opacity .16s ease}
+  .spot-glass-leave-active .mac-spot {transition:transform .16s ease}
+  .spot-glass-leave-to {opacity:0}
+  .spot-glass-leave-to .mac-spot {transform:scale(.94,.8)}
+}
+@keyframes spot-open {
+  0% {opacity:0;transform:translateY(-10px) scale(.73,.45);border-radius:54px}
+  52% {opacity:1;transform:scale(1.015,1.028)}
+  78% {transform:scale(.997,.992)}
+  100% {transform:none}
+}
+@keyframes spot-light {from{transform:translateX(-84%)}to{transform:translateX(95%)}}
+@keyframes spot-rise {from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-transparency:reduce){.mac .mac-spot{background:#19213a;backdrop-filter:none}}
 </style>

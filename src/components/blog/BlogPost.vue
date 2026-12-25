@@ -5,7 +5,7 @@
       <a href="/" class="blog-nav-home"><BrandMark :size="20" /> VAI_PROG</a>
       <span class="blog-nav-tag">{{ t('blog.journal') }}</span>
       <span class="blog-nav-spacer"></span>
-      <a href="/blog/" class="blog-nav-link">{{ t('blog.allPosts') }}</a>
+      <GlassButton as="a" href="/blog/" class="blog-nav-link blog-all">{{ t('blog.allPosts') }}</GlassButton>
       <BlogControls />
     </nav>
     <component is="fluent-progress-bar" v-if="store.theme==='win11'" class="blog-progress" :value="progress" max="100" aria-label="Reading progress"/>

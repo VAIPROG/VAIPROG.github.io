@@ -29,8 +29,8 @@
         <p class="hero-born">{{ t('hero.born') }} <span class="age">{{ age }}</span>.</p>
 
         <div class="hero-acts">
-          <GlassButton as="a" tint="#007aff" href="#projects" class="hbtn hbtn-primary">{{ t('hero.projects') }}</GlassButton>
-          <GlassButton as="a" href="#contact" class="hbtn hbtn-ghost">{{ t('hero.contact') }}</GlassButton>
+          <GlassButton as="a" tint="#007aff" href="#projects" @pointerenter="prepareSweep" @focus="prepareSweep" @click="sectionSweep" class="hbtn hbtn-primary">{{ t('hero.projects') }}</GlassButton>
+          <GlassButton as="a" href="#contact" @pointerenter="prepareSweep" @focus="prepareSweep" @click="sectionSweep" class="hbtn hbtn-ghost">{{ t('hero.contact') }}</GlassButton>
         </div>
 
         <!-- GitHub stats -->
@@ -82,6 +82,7 @@
 </template>
 
 <script setup lang="ts">
+import { prepareSweep, sectionSweep } from "../macos/liquid/sectionSweep";
 import { FolderGit2, Star, GitFork, Users } from "lucide-vue-next";
 import { GlassButton } from '@/components/macos/liquid/components';
 import { ref, onMounted, onUnmounted, computed } from 'vue';

@@ -53,7 +53,8 @@ export const vGlass: ObjectDirective<HTMLElement, string> = {
   mounted(el, { value }) {
     if (!('ResizeObserver' in window)) return;
     const enabled = matchMedia(
-      '(min-width: 768px) and (prefers-reduced-motion: no-preference) and (not (prefers-reduced-transparency: reduce))',
+      (value === 'spot' ? '' : '(min-width: 768px) and ') +
+        '(prefers-reduced-motion: no-preference) and (not (prefers-reduced-transparency: reduce))',
     );
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
@@ -81,7 +82,7 @@ export const vGlass: ObjectDirective<HTMLElement, string> = {
         img.setAttribute('height', String(h));
         img.setAttribute('href', i ? data.highlight : data.displacement);
       });
-      el.style.backdropFilter = `blur(${value === 'dock' ? 1 : 2}px) saturate(155%) url(#${id})`;
+      el.style.backdropFilter = `blur(${value === 'dock' ? 1 : value === 'spot' ? 9 : 2}px) saturate(155%) url(#${id})`;
     }
     // Only move the reflection and vary optical strength during interaction.
     // Rebuilding the two bitmaps is reserved for actual size changes.

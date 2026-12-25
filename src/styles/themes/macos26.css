@@ -248,3 +248,15 @@ html[data-theme="macos26"] .main-page section {scroll-margin-top:55px}
     @media(max-width:355px) { .nav-logo .logo-text {font-size:12px} }
   }
 }
+
+/* The lens draws a halo beyond its host. Keep the extra pixels out of the
+   document's scroll area without making the header a scroll container. */
+html[data-theme="macos26"] {
+  overflow-x:clip;
+  :is(.main-page,.blog-root,.lic-root,.nav,.blog-nav) {overflow-x:clip}
+  .search-space {overflow-x:clip;overflow-clip-margin:12px}
+  :is(.hbtn,.blog-all,.blog-back):active {scale:.95;filter:brightness(1.18)}
+  @media (prefers-reduced-motion:reduce) {
+    :is(.hbtn,.blog-all,.blog-back):active {scale:none}
+  }
+}
