@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T12:59:42.887Z",
+  "generatedAt": "2026-12-25T22:26:05.701Z",
   "user": {
     "repos": 43,
     "publicRepos": 43,
@@ -8,61 +8,61 @@
     "followers": 58,
     "following": 18
   },
-  "linesOfCode": 606402,
+  "linesOfCode": 638269,
   "languages": [
     {
       "name": "Rust",
-      "bytes": 7821633,
-      "lines": 230048,
-      "percent": 37.8,
+      "bytes": 8448324,
+      "lines": 248480,
+      "percent": 38.8,
       "color": "#dea584"
     },
     {
       "name": "TypeScript",
-      "bytes": 6182661,
-      "lines": 187353,
-      "percent": 29.9,
+      "bytes": 6352210,
+      "lines": 192491,
+      "percent": 29.2,
       "color": "#3178c6"
     },
     {
       "name": "HTML",
-      "bytes": 1758159,
-      "lines": 41861,
-      "percent": 8.5,
+      "bytes": 1818505,
+      "lines": 43298,
+      "percent": 8.4,
       "color": "#e34c26"
     },
     {
       "name": "Python",
-      "bytes": 1268862,
-      "lines": 42295,
-      "percent": 6.1,
+      "bytes": 1261217,
+      "lines": 42041,
+      "percent": 5.8,
       "color": "#3572A5"
     },
     {
       "name": "Vue",
       "bytes": 955269,
       "lines": 28096,
-      "percent": 4.6,
+      "percent": 4.4,
       "color": "#41b883"
     },
     {
       "name": "CSS",
-      "bytes": 749111,
-      "lines": 26754,
-      "percent": 3.6,
+      "bytes": 768721,
+      "lines": 27454,
+      "percent": 3.5,
       "color": "#563d7c"
     },
     {
       "name": "Go",
-      "bytes": 559725,
-      "lines": 18658,
-      "percent": 2.7,
+      "bytes": 724022,
+      "lines": 24134,
+      "percent": 3.3,
       "color": "#00ADD8"
     },
     {
       "name": "JavaScript",
-      "bytes": 430060,
-      "lines": 13032,
+      "bytes": 460650,
+      "lines": 13959,
       "percent": 2.1,
       "color": "#f1e05a"
     },
@@ -70,14 +70,14 @@
       "name": "PowerShell",
       "bytes": 325852,
       "lines": 9051,
-      "percent": 1.6,
+      "percent": 1.5,
       "color": "#8b8b8b"
     },
     {
       "name": "Shell",
-      "bytes": 259118,
-      "lines": 9254,
-      "percent": 1.3,
+      "bytes": 259410,
+      "lines": 9265,
+      "percent": 1.2,
       "color": "#89e051"
     }
   ],
@@ -311,7 +311,7 @@
       "name": "kumir3-core",
       "stars": 4,
       "forks": 2,
-      "issues": 0,
+      "issues": 1,
       "language": "Rust",
       "url": "https://github.com/VAIPROG/kumir3-core",
       "description": "Just Kumir 3. Side-project. Made bcz I can and fun)",
@@ -340,7 +340,7 @@
       "name": "vaidcord",
       "stars": 0,
       "forks": 1,
-      "issues": 1,
+      "issues": 0,
       "language": "Python",
       "url": "https://github.com/VAIPROG/vaidcord",
       "description": "Async Discord bot SDK for Python / GO / Rust, inspired by aiogram and more.",
