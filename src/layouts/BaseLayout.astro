@@ -193,6 +193,8 @@ const siteLd = {
                 if (params) {
                     var changed = false;
                     var qt = (params.get("theme") || "").toLowerCase();
+                    // macOS 27 uses the existing Liquid Glass theme ID in Vue and CSS.
+                    if (qt === "macos27") qt = "macos26";
                     if (VALID_THEMES.indexOf(qt) !== -1) { theme = qt; prefs.theme = qt; changed = true; }
                     var ql = (params.get("lang") || "").toLowerCase();
                     if (VALID_LANGS.indexOf(ql) !== -1) { prefs.locale = ql; changed = true; }

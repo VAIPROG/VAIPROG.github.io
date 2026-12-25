@@ -32,7 +32,9 @@ const hasScrollTarget =
 
 // The welcome screen shows exactly once — the first visit. A deep link
 // (?jump-to=... or #hash) skips it so the target section is actually visible.
-const showWelcome = ref(store.isFirstVisit && !hasScrollTarget);
+const directMacLink = typeof window !== "undefined" &&
+  new URLSearchParams(window.location.search).get("theme")?.toLowerCase() === "macos27";
+const showWelcome = ref(store.isFirstVisit && !hasScrollTarget && !directMacLink);
 
 // Warm every avatar/banner into the image cache on idle, so filtering/searching
 // to any card is instant and network-free — even cards not yet on screen.
