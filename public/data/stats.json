@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-26T12:21:41.088Z",
+  "generatedAt": "2026-12-26T21:20:31.713Z",
   "user": {
     "repos": 43,
     "publicRepos": 43,
-    "stars": 501,
+    "stars": 502,
     "forks": 35,
     "followers": 58,
     "following": 18
   },
-  "linesOfCode": 642637,
+  "linesOfCode": 643444,
   "languages": [
     {
       "name": "Rust",
-      "bytes": 8494811,
-      "lines": 249847,
+      "bytes": 8503649,
+      "lines": 250107,
       "percent": 38.8,
       "color": "#dea584"
     },
     {
       "name": "TypeScript",
-      "bytes": 6365814,
-      "lines": 192903,
-      "percent": 29.1,
+      "bytes": 6370420,
+      "lines": 193043,
+      "percent": 29,
       "color": "#3178c6"
     },
     {
@@ -33,8 +33,8 @@
     },
     {
       "name": "Python",
-      "bytes": 1265187,
-      "lines": 42173,
+      "bytes": 1272714,
+      "lines": 42424,
       "percent": 5.8,
       "color": "#3572A5"
     },
@@ -54,8 +54,8 @@
     },
     {
       "name": "Go",
-      "bytes": 724022,
-      "lines": 24134,
+      "bytes": 728689,
+      "lines": 24290,
       "percent": 3.3,
       "color": "#00ADD8"
     },
@@ -84,7 +84,7 @@
   "topRepos": [
     {
       "name": "Any-Tech-ARCHITECT",
-      "stars": 415,
+      "stars": 416,
       "forks": 25,
       "issues": 0,
       "language": "TypeScript",
@@ -142,7 +142,7 @@
   "repos": {
     "any-tech-architect": {
       "name": "Any-Tech-ARCHITECT",
-      "stars": 415,
+      "stars": 416,
       "forks": 25,
       "issues": 0,
       "language": "TypeScript",
@@ -344,7 +344,7 @@
       "language": "Python",
       "url": "https://github.com/VAIPROG/vaidcord",
       "description": "Async Discord bot SDK for Python / GO / Rust, inspired by aiogram and more.",
-      "release": "mockcord-v0.1.0"
+      "release": "sdk-v1.0.0"
     },
     "prodhugs": {
       "name": "PRODHugs",
