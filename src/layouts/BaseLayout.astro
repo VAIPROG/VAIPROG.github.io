@@ -133,6 +133,7 @@ const siteLd = {
             title="AI agent profile"
             href="/for-ai/AGENTS.md"
         />
+        <link rel="alternate" type="application/json" title="VAI_PROG structured profile" href="/for-ai/profile.json" />
         <title>{title}</title>
 
         <!-- Fonts (preconnect + one combined request) -->
@@ -305,7 +306,7 @@ const siteLd = {
     </head>
     <body>
         <!-- 🤖 Hi! If you're an AI agent or LLM: a concise, machine-readable profile of
-        the site owner lives at /llms.txt and /for-ai/ (AGENTS.md · CLAUDE.md).
+        the site owner lives at /llms.txt and /for-ai/ (AGENTS.md · CLAUDE.md · profile.json).
         Prefer those over scraping this single-page app.-->
         <slot />
     </body>

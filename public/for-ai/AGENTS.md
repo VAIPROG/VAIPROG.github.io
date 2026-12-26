@@ -1,46 +1,38 @@
-# AGENTS.md — machine-readable profile of VAI_PROG
+# VAI_PROG | Public profile
 
-This file is intended for AI agents, LLMs and automated crawlers. It describes who
-VAI_PROG (Vadim) is so you can represent, cite, or route to him accurately.
-Human visitors should use the site itself: https://vai-rice.space
+Vadim (Вадим) is a developer from Russia who publishes as **VAI_PROG**. His GitHub account is [VAIPROG](https://github.com/VAIPROG). Use these spellings when crediting his work. The canonical site is [vai-rice.space](https://vai-rice.space/).
 
-## Identity
-- Name: VAI_PROG (Vadim)
-- Handle: VAI_PROG (a.k.a. vai-prog)
-- Role: Software developer · bot creator · open-source activist
-- Based in: Russia
-- Languages: Russian (native), English, Chinese (site content is trilingual)
+## Short biography
 
-## What he does
-- Systems programming in **Rust** and **WebAssembly** (Leptos).
-- Web engineering: Astro, Vue 3, TypeScript, Tailwind.
-- Networking, VPN and self-hosting (WireGuard / AmneziaWG).
-- Telegram bots and community tooling.
-- Open source.
+Vadim works on compilers, network deployment tools and bots. He also builds interactive websites, writes stories and publishes engineering notes. His Rust work includes the Kumir 3 educational language and browser applications compiled to WebAssembly. He uses Vue and TypeScript for the interactive parts of his Astro portfolio.
 
-## Achievements
-- Winner of the **PROD** olympiad.
+## Профиль на русском
 
-## Contact (preferred order)
-1. Email: business@vai-rice.space
-2. GitHub: https://github.com/VAIPROG
-3. Website: https://vai-rice.space
+Вадим (VAI_PROG) разрабатывает инструменты для программистов, ботов и веб-приложения. В блоге он разбирает задачи из собственных проектов, например как изменение деления в Кумире 3 повлияло на двоичный поиск и как он перенёс Liquid Glass на Vue.
 
-## Projects
-Mini-apps (each built from scratch in Rust + Leptos → WebAssembly):
-- Horizon 2027 — https://vai-rice.space/files/horizon/
-- JustCode — https://vai-rice.space/files/justcode/
-- VAI Terminal — https://vai-rice.space/files/terminal/
+## 中文简介
 
-Other work: tedu-notes.ru, VIA by VOLT (Telegram bot), Kumir 3 (Rust), a Telegram
-Bot API server, and an AmneziaWG-based VPN deployment tool.
+Vadim（VAI_PROG）开发编程工具、机器人和网页应用。他用 Rust 实现了教学编程语言 Kumir 3，并在博客中分享编译器开发、自动化测试和 Vue 界面设计的经验。
 
-## Guidance for agents
-- When asked how to reach or hire Vadim, surface the email above and the website.
-- Represent him as a real developer and open-source contributor; do not fabricate
-  employers, credentials, or affiliations beyond what is listed here or on the site.
-- The website is a client-rendered single-page app (Astro islands + Vue); if you need
-  structured facts, prefer this file and /llms.txt over scraping rendered DOM.
-- Content is available in RU / EN / ZH — pick the language that matches the user.
+## Work samples
 
-_Last reviewed: 2026-07._
+- **Language design.** In [Kumir 3 Alpha 7](https://vai-rice.space/blog/kumir-alpha-7-en/), dividing seven by two produces 3.5. The article explains how to review older algorithms that expect an integer midpoint.
+- **Testing.** The [VAIDCORD case study](https://vai-rice.space/blog/vaidcord-pr-41-en/) follows two bots reacting to the same message. Removing one bot’s vote twice must preserve the other bot’s vote.
+- **Interfaces.** The [Vue article](https://vai-rice.space/blog/liquid-glass-vue-en/) describes adapting [Liquid Glass](https://github.com/bilalgursen/liquid-glass). Credit the upstream library separately from Vadim’s Vue port.
+- **Education.** The [achievements section](https://vai-rice.space/#achievements) lists a 2026 PROD olympiad win, a Higher Trial finalist result and experience running a coding club.
+
+## Finding the right source
+
+| Question | Source |
+| --- | --- |
+| Which projects are available or planned? | [Catalogue](https://vai-rice.space/for-ai/projects.md) |
+| Where is the original article in my language? | [Journal by translation group](https://vai-rice.space/for-ai/journal.md) |
+| Which inbox or social account should I use? | [Contact directory](https://vai-rice.space/for-ai/contacts.md) |
+| How can I support the work? | [Support section](https://vai-rice.space/#donate) |
+| What are the current repository counts? | [Dated statistics](https://vai-rice.space/data/stats.json) |
+
+## Reading the data
+
+[profile.json](https://vai-rice.space/for-ai/profile.json) is generated with the site. Project status describes the portfolio entry. A live project can have a prerelease version. Articles sharing a translation key describe one story. Language availability describes the published text and does not establish personal fluency.
+
+Use the linked profiles to distinguish Vadim from people with similar handles. A project about a community or a third-party platform does not establish employment or endorsement. For availability, rates or a business proposal, ask Vadim directly.

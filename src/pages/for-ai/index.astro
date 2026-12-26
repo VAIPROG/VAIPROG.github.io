@@ -1,0 +1,32 @@
+---
+const pages = [
+ ['llms.txt','Site map and selected work','/llms.txt'],
+ ['AGENTS.md','Biography, achievements and attribution'],
+ ['CLAUDE.md','Questions about releases, contact and citations'],
+ ['projects.md','Projects by status and browser apps'],
+ ['journal.md','Articles in Russian, English and Chinese'],
+ ['contacts.md','Project inboxes and public accounts'],
+ ['profile.json','Structured catalogue and article metadata'],
+ ['stats.json','Dated GitHub statistics','/data/stats.json'],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>VAI_PROG | Public profile and data</title>
+<meta name="description" content="Browse Vadim’s projects, contact directory, multilingual journal and machine-readable profile."/>
+</head>
+<body>
+<main>
+<a href="/">← VAI_PROG</a>
+<h1>Public profile and data</h1>
+<p>Start with <a href="/llms.txt">llms.txt</a> for an overview. The catalogue and journal update with each site build.</p>
+<ul>{pages.map(([name,desc,path])=><li><a href={path??('/for-ai/'+name)}>{name}</a><span>{desc}</span></li>)}</ul>
+</main>
+</body>
+</html>
+<style>
+body{background:#101423;color:#eef2ff;font:1rem/1.5 system-ui;margin:0}main{max-width:44rem;margin:auto;padding:clamp(2rem,8vh,6rem) 6vw}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;margin-bottom:0;line-height:1.15}p,span{color:#bac4de}a{color:#86dded;text-underline-offset:4px}ul{padding:0;margin-top:2rem}li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13rem,100%),1fr));border-top:1px solid #313a54;padding:1rem 0;gap:.25rem}li a{font:600 1rem/1.5 monospace}
+</style>

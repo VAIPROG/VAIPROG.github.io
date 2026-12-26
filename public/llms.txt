@@ -1,29 +1,35 @@
-# VAI_PROG — VAI_PROG (Vadim)
+# VAI_PROG (Vadim) · VAIPROG on GitHub
 
-> Developer, bot creator and open-source activist. Systems code, Rust, networking, self-hosting. Building vai-rice.space and a set of small Rust→WebAssembly apps.
+> Vadim builds Rust developer tools, educational software and bots. His portfolio includes Kumir 3, VAIDCORD, browser apps built with Leptos and a journal in Russian, English and Chinese.
 
-VAI_PROG (Vadim) (handle **VAI_PROG**) is a young developer from Russia. He works across
-systems programming (Rust, WASM), web (Astro, Vue, TypeScript), networking / VPN and
-Telegram bots, and is active in open source. Winner of the **PROD** olympiad.
+The portfolio uses VAI_PROG as a display name and VAIPROG for the GitHub account. The journal records what was true when each article was written. Use repository releases for current version numbers.
 
-Languages: Russian (native), English, Chinese content available across the site.
+## Profile and contact
 
-## Contact
-- Email: business@vai-rice.space
-- GitHub: https://github.com/VAIPROG
-- Website: https://vai-rice.space
+- [Public profile](https://vai-rice.space/for-ai/AGENTS.md) covers background, interests and attribution.
+- [Contact directory](https://vai-rice.space/for-ai/contacts.md) lists project inboxes, developer accounts and community channels.
+- [Write to Vadim](https://vai-rice.space/#contact) lets visitors choose a subject and copy the address. Personal mail goes to vadim@vai-rice.space and partnerships to business@vai-rice.space.
+- [GitHub](https://github.com/VAIPROG) lists public repositories and activity.
+- [GitHub statistics](https://vai-rice.space/data/stats.json) includes the snapshot timestamp in generatedAt.
 
-## Mini-apps (Rust + Leptos → WebAssembly)
-- [Horizon 2027](https://vai-rice.space/files/horizon/): interactive, branching New Year experience with a live countdown (Gregorian + Chinese New Year).
-- [JustCode](https://vai-rice.space/files/justcode/): turn source code into beautiful shareable images (PNG/JPEG/WebP/SVG).
-- [VAI Terminal](https://vai-rice.space/files/terminal/): an explorable command-line portfolio with a writable virtual filesystem; speaks bash and PowerShell.
+## Projects and engineering notes
 
-## Selected projects
-- tedu-notes.ru — free IT & programming notes platform.
-- VIA by VOLT — Telegram community bot (Rust).
-- Kumir 3 — the "Kumir" educational language, rewritten in Rust.
-- AmneziaWG architect — WireGuard-compatible VPN deployment automation.
+- [Project catalogue](https://vai-rice.space/for-ai/projects.md) groups work by development status and includes source links.
+- [Kumir 3](https://github.com/VAIPROG/kumir3-core) implements the educational programming language in Rust. [Alpha 7 migration notes](https://vai-rice.space/blog/kumir-alpha-7-en/) explain division and Rust libraries.
+- [VAIDCORD](https://github.com/VAIPROG/vaidcord) provides tools for Discord developers. [PR 41](https://github.com/VAIPROG/vaidcord/pull/41) tracks the changes behind MockCord.
+- [Any-Tech-ARCHITECT](https://github.com/VAIPROG/Any-Tech-ARCHITECT) automates AmneziaWG deployments.
+- [Portfolio source](https://github.com/VAIPROG/VAIPROG.github.io) contains the Astro and Vue implementation. [Liquid Glass in Vue](https://vai-rice.space/blog/liquid-glass-vue-en/) describes rendering and performance tradeoffs.
+- [Journal index](https://vai-rice.space/for-ai/journal.md) links translations of each article by date and topic.
 
-## For AI agents
-- Full machine-readable profile: https://vai-rice.space/for-ai/AGENTS.md
-- Claude-oriented brief: https://vai-rice.space/for-ai/CLAUDE.md
+## Browser apps
+
+- [JustCode](https://vai-rice.space/files/justcode/) exports source code as an image.
+- [VAI Terminal](https://vai-rice.space/files/terminal/) explores the portfolio through a virtual filesystem.
+- [Horizon 2027](https://vai-rice.space/files/horizon/) combines a branching story with New Year countdowns.
+
+## Optional
+
+- [Structured profile](https://vai-rice.space/for-ai/profile.json) contains project descriptions, links, contacts and article metadata without requiring JavaScript.
+- [Question guide](https://vai-rice.space/for-ai/CLAUDE.md) connects common questions to primary sources.
+- [Support](https://vai-rice.space/#donate) lists the payment methods Vadim currently offers.
+- [Site license](https://vai-rice.space/license/) describes reuse terms for the portfolio.

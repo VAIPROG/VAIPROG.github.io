@@ -168,6 +168,37 @@ for (const f of ['server', 'client']) {
   }
 }
 
+section('Public AI reference files');
+try {
+  const read = (path) => readFileSync(join(DIST, path), 'utf8');
+  const profile = JSON.parse(read('for-ai/profile.json'));
+  const documents = ['llms.txt', ...['AGENTS','CLAUDE','projects','contacts','journal'].map(name => 'for-ai/' + name + '.md')];
+  read('for-ai/index.html');
+  for (const path of documents) {
+    const text = read(path);
+    if (!text.startsWith('# ') || /\[object Object\]|\bundefined\b/.test(text)) fail('Invalid text in ' + path);
+    for (const [, target] of text.matchAll(/\]\((https:\/\/vai-rice\.space\/[^)]*)\)/g)) {
+      const { pathname } = new URL(target);
+      if (!existsSync(join(DIST, pathname, pathname.endsWith('/') ? 'index.html' : ''))) fail(path + ' links to missing ' + pathname);
+    }
+  }
+  const journal = read('for-ai/journal.md');
+  const urls = new Set(profile.posts.map(post => post.url));
+  for (const file of posts) {
+    const url = 'https://vai-rice.space/blog/' + file.slice(0, -3) + '/';
+    if (!urls.has(url) || !journal.includes(url)) fail('Missing article ' + url);
+  }
+  for (const p of profile.projects) {
+    if (!profile.statusNames[p.status] || !p.description || !read('for-ai/projects.md').includes(p.name)) fail('Incomplete project ' + p.name);
+  }
+  for (const {email} of profile.emails) {
+    if (!read('for-ai/contacts.md').includes(email)) fail('Missing inbox ' + email);
+  }
+  pass('Checked profile, project catalogue, contact directory and journal links');
+} catch (error) {
+  fail('AI profile verification failed: ' + error.message);
+}
+
 // ── Summary ──────────────────────────────────────────────────
 console.log('\n' + '─'.repeat(48));
 if (failures === 0) {
