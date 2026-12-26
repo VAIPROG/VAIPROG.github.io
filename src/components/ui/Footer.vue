@@ -40,6 +40,7 @@ const links = [
   { key: 'nav.friends', href: '#friends' },
   { key: 'nav.communities', href: '#communities' },
   { key: 'nav.contact', href: '#contact' },
+  { key: 'nav.donate', href: '#donate' },
 ];
 </script>
 

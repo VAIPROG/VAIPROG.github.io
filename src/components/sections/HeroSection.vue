@@ -20,7 +20,8 @@
           <span class="mh-issue">Nº 03 — MMXXVI</span>
           <span class="mh-rec"><i class="rec-dot"></i> LIVE · {{ clock }}</span>
         </div>
-        <p class="hero-aka">{{ t('hero.aka') }}</p>
+        <VisitorName v-if="store.userName" />
+        <p class="hero-aka">{{ store.userName ? t('hero.aka').replace(/^.*?👋\s*/, '') : t('hero.aka') }}</p>
         <h1 class="hero-title">
           <span class="gtext">{{ t('hero.name') }}</span>
         </h1>
@@ -82,6 +83,7 @@
 </template>
 
 <script setup lang="ts">
+import VisitorName from "../ui/VisitorName.vue";
 import { prepareSweep, sectionSweep } from "../macos/liquid/sectionSweep";
 import { FolderGit2, Star, GitFork, Users } from "lucide-vue-next";
 import { GlassButton } from '@/components/macos/liquid/components';

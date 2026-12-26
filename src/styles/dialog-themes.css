@@ -1,0 +1,532 @@
+/* Native dialog keeps focus and Escape handling in every desktop. */
+.vai-dialog .dialog-bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 15px 0 22px;
+  font-weight: 650;
+}
+.vai-dialog .dialog-symbol,
+.vai-dialog .dialog-close {
+  display: grid;
+  place-items: center;
+}
+.vai-dialog .dialog-close {
+  margin-left: auto;
+  cursor: pointer;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+.vai-dialog .dialog-close:hover,
+.vai-dialog .choices button:hover {
+  filter: brightness(1.11);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.vai-dialog .dialog-symbol {
+  color: var(--primary);
+}
+.vai-dialog .dialog-bar + .pane {
+  padding-top: 14px;
+}
+.vai-dialog .pane .choices button {
+  overflow-wrap: anywhere;
+}
+.vai-dialog .pane :is(button, input):focus-visible,
+.vai-dialog .dialog-close:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+html[data-theme='macos26'] .vai-dialog .dialog-bar {
+  display: none;
+}
+html[data-theme='macos26'] .vai-dialog .pane {
+  padding-top: 26px;
+}
+html:not([data-theme='macos26']) dialog.vai-dialog {
+  width: min(418px, calc(100vw - 28px));
+  overscroll-behavior: contain;
+  & h2,
+  & p {
+    margin-inline: 0;
+  }
+  & .pane {
+    padding: 16px 22px 22px;
+  }
+  & .choices button {
+    font-size: 14px;
+  }
+}
+html[data-theme='win11'] dialog.vai-dialog {
+  --dismiss: scale(0.96);
+  background: #292929;
+  color: #fff;
+  border: 1px solid #ffffff24;
+  border-radius: 9px;
+  box-shadow: 0 20px 52px #0008;
+  & .dialog-bar {
+    font-size: 13px;
+    padding: 0 0 0 22px;
+  }
+  & .dialog-close {
+    border-radius: 0;
+    width: 46px;
+    height: 34px;
+  }
+  & .dialog-close:hover {
+    background: #c42b1c;
+    box-shadow: none;
+  }
+  & .pane {
+    text-align: left;
+    padding: 12px 22px 0;
+  }
+  & h2 {
+    font-weight: 600;
+    font-size: 20px;
+  }
+  & p {
+    font-size: 14px;
+  }
+  & :is(.address, input) {
+    border-radius: 4px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff17;
+    border-bottom-color: #ffffff80;
+  }
+  & input:focus {
+    outline: none !important;
+    border-bottom: 2px solid var(--primary);
+    background: #191919;
+  }
+  & .choices {
+    padding: 18px 20px;
+    margin: 24px -22px 0;
+    background: #202020;
+    border-top: 1px solid #1119;
+  }
+  & .choices button {
+    min-height: 36px;
+    border-radius: 4px;
+    box-shadow: none;
+    border: 1px solid #ffffff11;
+    font-weight: 400;
+    background: #ffffff10;
+  }
+  & .choices .confirm {
+    background: var(--primary);
+    color: #101010;
+  }
+  & .choices button:hover {
+    filter: brightness(0.92);
+    background-color: #ffffff20;
+  }
+  & .choices .confirm:hover {
+    background-color: var(--primary);
+  }
+}
+html[data-theme='win95'] dialog.vai-dialog {
+  --dismiss: scale(0.87);
+  background: var(--win-face);
+  border-radius: 0;
+  border: 2px solid;
+  border-color: var(--bevel-out);
+  padding: 2px;
+  box-shadow:
+    1px 1px 0 #000,
+    6px 8px 0 #0004;
+  &::backdrop {
+    backdrop-filter: none;
+    background: #0003;
+  }
+  & .dialog-bar {
+    padding: 2px 3px 2px 6px;
+    background: linear-gradient(90deg, var(--win-title-a), var(--win-title-b));
+    color: white;
+  }
+  & .dialog-symbol {
+    color: white;
+  }
+  & .pane {
+    text-align: left;
+    padding: 18px;
+  }
+  & h2 {
+    font-size: 18px;
+  }
+  & p {
+    opacity: 1;
+  }
+  & :is(input, .address) {
+    border: 2px solid;
+    border-color: var(--bevel-in);
+    border-radius: 0;
+    background: var(--field);
+    color: var(--field-text);
+    padding: 7px;
+  }
+  & .dialog-close,
+  & .choices button {
+    color: var(--text);
+    background: var(--win-face);
+    border-radius: 0;
+    border: 2px solid;
+    border-color: var(--bevel-out);
+    box-shadow: none;
+    min-height: 32px;
+    font-weight: 400;
+  }
+  & .dialog-close {
+    width: 24px;
+    height: 24px;
+    min-height: 24px;
+  }
+  & .choices button {
+    font-size: 16px;
+  }
+  & .choices .confirm {
+    box-shadow: 0 0 0 1px var(--text);
+  }
+  & .choices button:focus-visible,
+  & .dialog-close:focus-visible {
+    outline: 1px dotted var(--text);
+    outline-offset: -5px;
+  }
+  & button:active {
+    border-color: var(--bevel-in);
+    scale: 1;
+    translate: 1px 1px;
+  }
+}
+html[data-theme='macclassic'] dialog.vai-dialog {
+  --dismiss: scale(0.78);
+  border-radius: 0;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 5px var(--ink),
+    8px 8px var(--ink);
+  &::backdrop {
+    backdrop-filter: none;
+    background: radial-gradient(#0009 1px, transparent 1px) 0 0/3px 3px;
+  }
+  & .dialog-bar {
+    position: relative;
+    justify-content: center;
+    margin: 5px 5px 0;
+    padding: 0;
+    background: repeating-linear-gradient(var(--ink) 0 1px, var(--paper) 1px 4px);
+  }
+  & .dialog-caption {
+    padding: 0 12px;
+    background: var(--paper);
+  }
+  & .dialog-symbol,
+  & .dialog-close svg {
+    display: none;
+  }
+  & .dialog-close {
+    position: absolute;
+    left: 8px;
+    width: 17px;
+    height: 17px;
+    border-radius: 0;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 0 0 0 3px var(--paper);
+  }
+  & .dialog-close:before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+  & h2 {
+    font-size: 18px;
+  }
+  & p {
+    opacity: 1;
+  }
+  & :is(input, .address) {
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: none;
+  }
+  & .choices button {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    border-radius: 9px;
+    min-height: 35px;
+    box-shadow: none;
+  }
+  & .choices .confirm {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  & .choices button:hover,
+  & button:active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+html[data-theme='terminal'] dialog.vai-dialog {
+  --dismiss: scaleY(0.05);
+  background: #151826;
+  border: 1px solid var(--primary);
+  border-radius: 2px;
+  box-shadow:
+    6px 6px #0d1021,
+    0 0 38px #39c5bb20;
+  &::backdrop {
+    background: repeating-linear-gradient(#101329b3 0 2px, #191b2899 2px 4px);
+    backdrop-filter: none;
+  }
+  & .dialog-bar {
+    background: #39c5bb1c;
+    color: var(--primary);
+    padding: 3px 6px 3px 14px;
+  }
+  & .dialog-caption:before {
+    content: '~/vai/';
+    color: var(--accent);
+  }
+  & .pane {
+    text-align: left;
+  }
+  & h2 {
+    font: 600 18px/1.4 var(--font-mono);
+    color: #fff;
+  }
+  & h2:before {
+    content: '$ ';
+    color: var(--primary);
+  }
+  & p {
+    font-size: 14px;
+    opacity: 1;
+  }
+  & :is(input, .address) {
+    background: #0e1020;
+    color: var(--primary);
+    border: 1px dashed #39c5bb80;
+    border-radius: 0;
+    font-family: var(--font-mono);
+  }
+  & .choices button {
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+  & .choices .confirm {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #0e1020;
+  }
+  & .choices button:before {
+    content: '> ';
+    margin-right: 6px;
+  }
+}
+html[data-theme='modern'] dialog.vai-dialog {
+  --dismiss: translateX(-18px);
+  border-radius: 0;
+  border: 2px solid var(--text);
+  box-shadow: 7px 7px var(--primary);
+  background: var(--bg-card);
+  & .dialog-bar {
+    padding: 8px 16px;
+    border-bottom: 2px solid;
+    color: var(--text);
+    font: 700 12px var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  & .dialog-close {
+    border-radius: 0;
+    border: 1px solid;
+  }
+  & .pane {
+    text-align: left;
+  }
+  & h2 {
+    font: 800 clamp(24px, 4vw, 34px)/1.05 var(--font-display);
+    letter-spacing: -0.055em;
+  }
+  & :is(.address, input) {
+    background: var(--bg);
+    border: 0;
+    border-left: 4px solid var(--accent);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  & .choices button {
+    border-radius: 0;
+    border: 1px solid var(--text);
+    background: none;
+    box-shadow: none;
+  }
+  & .choices .confirm {
+    background: var(--text);
+    color: var(--bg-card);
+  }
+  & .choices button:hover {
+    background: var(--primary);
+    border-color: transparent;
+    color: var(--bg);
+    filter: none;
+  }
+}
+html[data-theme='snackers'] dialog.vai-dialog {
+  --dismiss: rotate(3deg) scale(0.9);
+  background:
+    radial-gradient(#ffffff0a 1px, transparent 1px) 0 0/12px 12px,
+    linear-gradient(145deg, #48217f, #281047);
+  border: 3px solid #ffa2da;
+  border-radius: 26px;
+  box-shadow:
+    0 6px 0 #9d46e4,
+    0 12px 0 #31104c,
+    0 28px 60px #0a021c88;
+  & .dialog-bar {
+    color: #ffbfef;
+  }
+  & .dialog-symbol,
+  & h2 {
+    color: #ffea84;
+  }
+  & h2 {
+    font-size: 25px;
+    text-shadow: 0 3px #982886;
+  }
+  & .dialog-close {
+    background: #ff69ae;
+    color: #310d4a;
+  }
+  & :is(.address, input) {
+    background: #1c0b37;
+    border-color: #cb74f6;
+  }
+  & .choices {
+    gap: 12px;
+  }
+  & .choices button {
+    background: #613790;
+    border: 2px solid #daabea;
+    box-shadow: 0 4px #2a123d;
+  }
+  & .choices .confirm {
+    background: #ffd968;
+    color: #32164a;
+    border-color: #fff5ad;
+    box-shadow: 0 4px #f9796e;
+  }
+  & .choices button:active {
+    translate: 0 3px;
+    box-shadow: none;
+  }
+}
+html[data-theme='classic'] dialog.vai-dialog {
+  --dismiss: translateY(12px);
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  & .dialog-symbol {
+    background: linear-gradient(135deg, #685cf1, #a861ea);
+    color: white;
+    padding: 9px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px #7657de40;
+  }
+  & .dialog-bar {
+    padding: 20px 18px 0 22px;
+    color: var(--primary);
+  }
+  & .pane {
+    text-align: left;
+  }
+  & :is(.address, input) {
+    background: var(--bg);
+    border-color: var(--border);
+    border-radius: 11px;
+    box-shadow: none;
+  }
+  & .choices button {
+    border-radius: 11px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  & .choices .confirm {
+    background: linear-gradient(110deg, #584ad7, #7640c9);
+    color: white;
+  }
+}
+html[data-theme='win11'] {
+  --panel-motion: panel-slide 0.23s ease-out;
+}
+html[data-theme='win95'] {
+  --panel-motion: panel-zoom 0.19s steps(5);
+}
+html[data-theme='macclassic'] {
+  --panel-motion: panel-unfold 0.2s steps(6);
+}
+html[data-theme='terminal'] {
+  --panel-motion: panel-scan 0.21s steps(12);
+}
+html[data-theme='modern'] {
+  --panel-motion: panel-wipe 0.23s ease-out;
+}
+html[data-theme='snackers'] {
+  --panel-motion: panel-pop 0.32s cubic-bezier(0.2, 1.65, 0.45, 1);
+}
+html[data-theme='classic'] {
+  --panel-motion: panel-zoom 0.23s ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-theme='macos26']) dialog.vai-dialog[open],
+  html:not([data-theme='macos26'])
+    .reach
+    :is(.ways, .coins, .native-group button[aria-pressed='true'] .tool-symbol) {
+    animation: var(--panel-motion);
+  }
+}
+@keyframes panel-slide {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes panel-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+@keyframes panel-unfold {
+  from {
+    clip-path: inset(49% 0);
+  }
+}
+@keyframes panel-scan {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+}
+@keyframes panel-wipe {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@keyframes panel-pop {
+  from {
+    opacity: 0;
+    transform: rotate(-5deg) scale(0.8);
+  }
+}

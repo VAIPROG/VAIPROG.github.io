@@ -12,31 +12,66 @@ function allowed() {
 }
 export function prepareSweep() {
   if (allowed() && 'startViewTransition' in document) {
-    kit ??= import('./glass-sweep').catch(() => null);
+    kit ??= import('./glass-sweep')
+      .then((api) => {
+        if (allowed()) api.warmSweep();
+        return api;
+      })
+      .catch(() => {
+        kit = undefined;
+        return null;
+      });
   }
 }
 
-function ripple(x: number, y: number) {
-  const layer = document.createElement('div');
-  layer.setAttribute('aria-hidden', 'true');
-  layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;overflow:clip;z-index:1400';
-  const wave = document.createElement('div');
-  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-  wave.style.cssText = `position:absolute;left:${x - radius}px;top:${y - radius}px;width:${2 * radius}px;height:${2 * radius}px;
-    background:radial-gradient(closest-side,transparent 62%,#6145ff18 75%,#2baeff52 87%,#acfaff80 93%,transparent)`;
-  layer.append(wave);
-  document.body.append(layer);
-  const animation = wave.animate(
-    [
-      { transform: 'scale(.02)', opacity: 1 },
-      { transform: 'scale(1.12)', opacity: 0 },
-    ],
-    { duration: 680, easing: 'cubic-bezier(.2,.65,.28,1)' },
-  );
-  animation.finished.then(
-    () => layer.remove(),
-    () => layer.remove(),
-  );
+// Preserve the lens on devices that intentionally skip the WebGL shader.
+// The browser composites the two snapshots. No page-sized JS bitmap per frame.
+function reveal(x: number, y: number, change: () => void | Promise<void>) {
+  if (!allowed() || !document.startViewTransition || document.hidden) {
+    change();
+    return;
+  }
+  const radius = Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)));
+  const center = x + 'px ' + y + 'px';
+  const style = document.createElement('style');
+  style.textContent = `
+    ::view-transition-old(root), ::view-transition-new(root){
+      animation:none;mix-blend-mode:normal;transform-origin:${center};
+    }
+    ::view-transition-new(root){z-index:1}
+  `;
+  document.head.append(style);
+  try {
+    const vt = document.startViewTransition(change);
+    vt.finished.then(
+      () => style.remove(),
+      () => style.remove(),
+    );
+    vt.ready
+      .then(() => {
+        const root = document.documentElement;
+        const timing = { duration: 680, easing: 'cubic-bezier(.22,.65,.25,1)', fill: 'both' as const };
+        root.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.075)', filter: 'blur(3px)' }], {
+          ...timing,
+          pseudoElement: '::view-transition-old(root)',
+        });
+        root.animate(
+          [
+            {
+              clipPath: 'circle(0px at ' + center + ')',
+              transform: 'scale(1.10)',
+              filter: 'brightness(1.34) saturate(1.45)',
+            },
+            { clipPath: 'circle(' + radius + 'px at ' + center + ')', transform: 'scale(1)', filter: 'none' },
+          ],
+          { ...timing, pseudoElement: '::view-transition-new(root)' },
+        );
+      })
+      .catch(() => vt.skipTransition());
+  } catch {
+    style.remove();
+    change();
+  }
 }
 
 export async function sectionSweep(event: MouseEvent) {
@@ -90,7 +125,10 @@ async function runSweep(origin: HTMLElement, apply: () => void) {
     return nextTick();
   }
   prepareSweep();
-  const api = await Promise.race([kit, new Promise<null>((resolve) => setTimeout(() => resolve(null), 100))]);
+  const api = await Promise.race([
+    kit,
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), 1500)),
+  ]);
   try {
     if (
       api &&
@@ -109,6 +147,5 @@ async function runSweep(origin: HTMLElement, apply: () => void) {
   } catch {
     /* A disappearing graphics context must not strand the link. */
   }
-  change();
-  if (allowed()) ripple(rect.left + rect.width / 2, rect.top + rect.height / 2);
+  reveal(rect.left + rect.width / 2, rect.top + rect.height / 2, change);
 }

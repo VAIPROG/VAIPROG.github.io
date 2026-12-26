@@ -1,5 +1,5 @@
 Liquid Glass UI • https://github.com/bilalgursen/liquid-glass/tree/38ed8b9
-Vue adaptation of GlassButton, GlassCard, GlassLayer, GlassSurface, GlassMenu, GlassPopup, GlassTabs, GlassLens GlassBadge, GlassSearch and Sweep.
+Vue adaptation of GlassButton, GlassCard, GlassLayer, GlassSurface, GlassMenu, GlassSelect, GlassPopup, GlassTabs, GlassLens GlassBadge, GlassSearch, Sweep, GlassActionButton, GlassDialog and GlassButtonGroup.
 
 MIT License
 

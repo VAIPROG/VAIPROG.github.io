@@ -32,7 +32,7 @@
           <label class="name-label">{{ t('welcome.namePrompt') }}</label>
           <input
             ref="nameInput"
-            v-model="userName"
+            v-model="userName" maxlength="40"
             type="text"
             :placeholder="t('welcome.namePlaceholder')"
             class="name-field"

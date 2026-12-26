@@ -13,6 +13,7 @@
     <InspirationsSection />
     <CommunitiesSection />
     <ContactSection />
+    <DonateSection />
     <Footer />
     <ModernEasterEggs />
     <SnackersEasterEggs />
@@ -41,6 +42,8 @@ import FriendsSection from './sections/FriendsSection.vue';
 import InspirationsSection from './sections/InspirationsSection.vue';
 import CommunitiesSection from './sections/CommunitiesSection.vue';
 import ContactSection from './sections/ContactSection.vue';
+import DonateSection from "./sections/DonateSection.vue";
+import "../styles/reach.css";
 import Footer from './ui/Footer.vue';
 import ModernEasterEggs from './modern/ModernEasterEggs.vue';
 import SnackersEasterEggs from './snackers/SnackersEasterEggs.vue';

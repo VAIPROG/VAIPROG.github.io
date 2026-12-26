@@ -1575,6 +1575,9 @@ export function createMorph(matchWidth: boolean, opening: GlassPopupOpening, fro
       dirty()
     }
     el.addEventListener('pointerdown', onPick)
+    // Vue combobox keeps focus on the trigger while aria-activedescendant moves.
+    const combo = host?.matches('[role=combobox]') ? host : null
+    combo?.addEventListener('keydown', onKey)
     el.addEventListener('keydown', onKey)
     // The list's reveal and its ride are written to this element's own style on every frame:
     // a change of nothing else there is no reason to read colours and sizes again.
@@ -1607,6 +1610,7 @@ export function createMorph(matchWidth: boolean, opening: GlassPopupOpening, fro
     return () => {
       e.remove(view)
       el.removeEventListener('pointerdown', onPick)
+      combo?.removeEventListener('keydown', onKey)
       el.removeEventListener('keydown', onKey)
       ctx.clearRect(0, 0, canvas.width, canvas.height)
       mo.disconnect()

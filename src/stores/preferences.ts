@@ -1,3 +1,4 @@
+import {prepareSweep} from '@/components/macos/liquid/sectionSweep';
 import { defineStore } from 'pinia';
 import { ref, computed } from 'vue';
 import type { ThemeMode, ColorMode, UserPreferences } from '@/types/theme';
@@ -41,6 +42,7 @@ function savePreferences(prefs: UserPreferences) {
 
 export const usePreferencesStore = defineStore('preferences', () => {
   const preferences = ref<UserPreferences>(loadPreferences());
+  if (typeof document !== 'undefined') prepareSweep();
 
   const theme = computed(() => preferences.value.theme);
   const colorMode = computed(() => preferences.value.colorMode);
@@ -103,6 +105,7 @@ export const usePreferencesStore = defineStore('preferences', () => {
     if (typeof document === 'undefined') return;
     const root = document.documentElement;
     root.setAttribute('data-theme', themeMode);
+    if (themeMode === 'macos26') prepareSweep();
     
     const themeColors: Record<ThemeMode, { bg: string; accent: string }> = {
       modern: { bg: '#F3F1EC', accent: '#1E2AFF' },
