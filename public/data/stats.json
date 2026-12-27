@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T12:36:15.560Z",
+  "generatedAt": "2026-12-27T21:51:19.778Z",
   "user": {
     "repos": 43,
     "publicRepos": 43,
@@ -8,12 +8,12 @@
     "followers": 58,
     "following": 18
   },
-  "linesOfCode": 647158,
+  "linesOfCode": 648304,
   "languages": [
     {
       "name": "Rust",
-      "bytes": 8583327,
-      "lines": 252451,
+      "bytes": 8607127,
+      "lines": 253151,
       "percent": 38.9,
       "color": "#dea584"
     },
@@ -26,15 +26,15 @@
     },
     {
       "name": "HTML",
-      "bytes": 1840424,
-      "lines": 43820,
+      "bytes": 1844654,
+      "lines": 43920,
       "percent": 8.3,
       "color": "#e34c26"
     },
     {
       "name": "Python",
-      "bytes": 1291820,
-      "lines": 43061,
+      "bytes": 1302196,
+      "lines": 43407,
       "percent": 5.9,
       "color": "#3572A5"
     },
@@ -311,7 +311,7 @@
       "name": "kumir3-core",
       "stars": 4,
       "forks": 2,
-      "issues": 0,
+      "issues": 1,
       "language": "Rust",
       "url": "https://github.com/VAIPROG/kumir3-core",
       "description": "Just Kumir 3. Side-project. Made bcz I can and fun)",
