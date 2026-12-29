@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T14:28:59.011Z",
+  "generatedAt": "2026-12-29T23:01:26.470Z",
   "user": {
     "repos": 43,
     "publicRepos": 43,
@@ -8,13 +8,13 @@
     "followers": 58,
     "following": 19
   },
-  "linesOfCode": 657729,
+  "linesOfCode": 659501,
   "languages": [
     {
       "name": "Rust",
-      "bytes": 8829535,
-      "lines": 259692,
-      "percent": 39.4,
+      "bytes": 8885027,
+      "lines": 261324,
+      "percent": 39.5,
       "color": "#dea584"
     },
     {
@@ -26,8 +26,8 @@
     },
     {
       "name": "HTML",
-      "bytes": 1874770,
-      "lines": 44637,
+      "bytes": 1880626,
+      "lines": 44777,
       "percent": 8.4,
       "color": "#e34c26"
     },
@@ -42,7 +42,7 @@
       "name": "Vue",
       "bytes": 976495,
       "lines": 28720,
-      "percent": 4.4,
+      "percent": 4.3,
       "color": "#41b883"
     },
     {
@@ -70,7 +70,7 @@
       "name": "PowerShell",
       "bytes": 325852,
       "lines": 9051,
-      "percent": 1.5,
+      "percent": 1.4,
       "color": "#8b8b8b"
     },
     {
@@ -311,7 +311,7 @@
       "name": "kumir3-core",
       "stars": 4,
       "forks": 2,
-      "issues": 0,
+      "issues": 1,
       "language": "Rust",
       "url": "https://github.com/VAIPROG/kumir3-core",
       "description": "Just Kumir 3. Side-project. Made bcz I can and fun)",
