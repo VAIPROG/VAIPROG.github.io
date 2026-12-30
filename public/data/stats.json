@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T23:01:26.470Z",
+  "generatedAt": "2026-12-30T04:48:12.984Z",
   "user": {
     "repos": 43,
     "publicRepos": 43,
@@ -8,12 +8,12 @@
     "followers": 58,
     "following": 19
   },
-  "linesOfCode": 659501,
+  "linesOfCode": 660762,
   "languages": [
     {
       "name": "Rust",
-      "bytes": 8885027,
-      "lines": 261324,
+      "bytes": 8902044,
+      "lines": 261825,
       "percent": 39.5,
       "color": "#dea584"
     },
@@ -21,13 +21,13 @@
       "name": "TypeScript",
       "bytes": 6377937,
       "lines": 193271,
-      "percent": 28.4,
+      "percent": 28.3,
       "color": "#3178c6"
     },
     {
       "name": "HTML",
-      "bytes": 1880626,
-      "lines": 44777,
+      "bytes": 1897615,
+      "lines": 45181,
       "percent": 8.4,
       "color": "#e34c26"
     },
@@ -47,8 +47,8 @@
     },
     {
       "name": "CSS",
-      "bytes": 823892,
-      "lines": 29425,
+      "bytes": 829598,
+      "lines": 29629,
       "percent": 3.7,
       "color": "#563d7c"
     },
@@ -61,8 +61,8 @@
     },
     {
       "name": "JavaScript",
-      "bytes": 519241,
-      "lines": 15735,
+      "bytes": 524276,
+      "lines": 15887,
       "percent": 2.3,
       "color": "#f1e05a"
     },
@@ -311,7 +311,7 @@
       "name": "kumir3-core",
       "stars": 4,
       "forks": 2,
-      "issues": 1,
+      "issues": 0,
       "language": "Rust",
       "url": "https://github.com/VAIPROG/kumir3-core",
       "description": "Just Kumir 3. Side-project. Made bcz I can and fun)",
